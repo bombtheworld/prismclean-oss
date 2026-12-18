@@ -14,6 +14,7 @@ import json
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import threading
 import unittest
@@ -170,12 +171,20 @@ class TestSectionASpeakerFilter(unittest.TestCase):
             os.makedirs(raw_dir)
             _write_wav(os.path.join(raw_dir, "a.wav"), _synth_formant_voice(2.5, 44100), 44100)
 
-            for backend_name in ("resemblyzer", "speechbrain"):
-                adapter = AudioVocalAdapter(speaker_backend=backend_name)
-                pipeline = PrismCleanPipeline(adapter, PrismCleanNet(epochs=20, seed=42))
-                with self.assertRaises(SpeakerBackendUnavailableError):
-                    pipeline.run(raw_dir, out_dir)
-                self.assertFalse(os.path.exists(out_dir), f"Output dir created despite missing {backend_name}")
+            # Simulate missing optional neural packages deterministically regardless of host env
+            missing_mods = {
+                "resemblyzer": None,
+                "speechbrain": None,
+                "speechbrain.inference": None,
+                "speechbrain.inference.speaker": None,
+            }
+            with mock.patch.dict(sys.modules, missing_mods):
+                for backend_name in ("resemblyzer", "speechbrain"):
+                    adapter = AudioVocalAdapter(speaker_backend=backend_name)
+                    pipeline = PrismCleanPipeline(adapter, PrismCleanNet(epochs=20, seed=42))
+                    with self.assertRaises(SpeakerBackendUnavailableError):
+                        pipeline.run(raw_dir, out_dir)
+                    self.assertFalse(os.path.exists(out_dir), f"Output dir created despite missing {backend_name}")
 
         # Contradictory API & CLI checks
         with self.assertRaises(ValueError):
