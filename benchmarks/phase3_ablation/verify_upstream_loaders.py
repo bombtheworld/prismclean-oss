@@ -118,9 +118,26 @@ ds = FT_Dataset(
     sr=int(sys.argv[3]),
     batch_size=2,
 )
-discovered = sorted(os.path.realpath(p) for p in getattr(ds, 'data_paths', []))
+cand_attrs = ('data_paths', 'data_list', 'wav_paths', 'audio_paths', 'file_list', 'files')
+raw_paths = None
+attr_used = None
+for attr in cand_attrs:
+    val = getattr(ds, attr, None)
+    if isinstance(val, (list, tuple)) and len(val) > 0:
+        raw_paths = val
+        attr_used = attr
+        break
+if raw_paths is None:
+    for k, v in vars(ds).items():
+        if isinstance(v, (list, tuple)) and v and all(isinstance(x, (str, os.PathLike)) for x in v):
+            raw_paths = v
+            attr_used = k
+            break
+if raw_paths is None:
+    raise RuntimeError(f"Could not locate discovered path list on FT_Dataset (attrs={sorted(vars(ds).keys())}, len={len(ds)})")
+discovered = sorted(os.path.realpath(os.fspath(p)) for p in raw_paths)
 if discovered != expected_paths:
-    raise RuntimeError(f"Discovered paths mismatch: got {len(discovered)}, expected {len(expected_paths)}")
+    raise RuntimeError(f"Discovered paths mismatch via {attr_used!r}: got {len(discovered)}, expected {len(expected_paths)}")
 
 def _forbid_fallback(*args, **kwargs):
     raise RuntimeError("FT_Dataset attempted silent random fallback retry during __getitem__!")
@@ -135,7 +152,7 @@ for i in range(len(ds)):
         raise RuntimeError(f"FT_Dataset returned None at index {i}")
     loaded += 1
 
-print(json.dumps({'dataset_len': len(ds), 'discovered_exact_match': True, 'loaded_without_retry': loaded}))
+print(json.dumps({'dataset_len': len(ds), 'discovered_attr': attr_used, 'discovered_exact_match': True, 'loaded_without_retry': loaded}))
 """
     res = subprocess.run(
         [sys.executable, "-c", probe, seed_vc_repo, dataset_dir, str(target_sr), json.dumps(expected_paths)],
@@ -239,10 +256,14 @@ def verify_rvc(
     os.makedirs(work_exp_dir, exist_ok=True)
 
     script = os.path.join(rvc_repo, "infer", "modules", "train", "preprocess.py")
-    if not os.path.isfile(script):
+    if os.path.isfile(script):
+        module_name = "infer.modules.train.preprocess"
+    else:
         script = os.path.join(rvc_repo, "train", "preprocess.py")
+        module_name = "train.preprocess"
 
-    cmd = [sys.executable, script, trainset_dir, str(target_sr), "2", work_exp_dir, "False", "3.0"]
+    # Invoke via `-m` from rvc_repo root so `rvc/train/train.py` does not shadow package `train`
+    cmd = [sys.executable, "-m", module_name, trainset_dir, str(target_sr), "2", work_exp_dir, "False", "3.0"]
     env = os.environ.copy()
     env["PYTHONPATH"] = rvc_repo + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
     res = subprocess.run(cmd, cwd=rvc_repo, env=env, capture_output=True, text=True)
