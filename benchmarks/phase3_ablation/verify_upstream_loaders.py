@@ -25,6 +25,7 @@ from datetime import datetime, timezone
 import json
 import os
 import platform
+import re
 import shutil
 import subprocess
 import sys
@@ -182,7 +183,25 @@ print(json.dumps({'dataset_len': len(ds), 'discovered_attr': attr_used, 'discove
     }
 
 
-def _check_rvc_per_input_coverage(work_exp_dir: str, expected_inputs: int) -> Dict[str, Any]:
+def _find_rvc_log_errors(lines: Sequence[str]) -> List[str]:
+    """
+    Detect real errors/failures in RVC preprocess output while ignoring harmless
+    zero-error summary counters like 'Success: 9 | Failed: 0'.
+    """
+    errors: List[str] = []
+    for ln in lines:
+        low = ln.lower()
+        low = re.sub(r"\b(?:failed|errors?)\s*:\s*0\b", "", low)
+        if re.search(r"traceback|\bfailed\b|\b\w*error\b|\bexception\b", low):
+            errors.append(ln.strip())
+    return errors
+
+
+def _check_rvc_per_input_coverage(
+    work_exp_dir: str,
+    expected_inputs: int,
+    extra_output_lines: Sequence[str] = (),
+) -> Dict[str, Any]:
     """
     Verify RVC preprocess.py produced >=1 non-empty WAV in BOTH 0_gt_wavs/ and 1_16k_wavs/
     for EVERY input index 0..expected_inputs-1 (defeating false passes where one input
@@ -212,13 +231,12 @@ def _check_rvc_per_input_coverage(work_exp_dir: str, expected_inputs: int) -> Di
     missing_16k = sorted(expected_set - w16_indices)
 
     log_path = os.path.join(work_exp_dir, "preprocess.log")
-    log_errors: List[str] = []
+    scan_lines: List[str] = []
     if os.path.isfile(log_path):
         with open(log_path, "r", encoding="utf-8", errors="replace") as f:
-            for ln in f:
-                low = ln.lower()
-                if "traceback" in low or "error" in low or "failed" in low:
-                    log_errors.append(ln.strip())
+            scan_lines.extend(f.readlines())
+    scan_lines.extend(extra_output_lines)
+    log_errors = _find_rvc_log_errors(scan_lines)
 
     all_covered = (
         expected_inputs > 0
@@ -268,7 +286,8 @@ def verify_rvc(
     env["PYTHONPATH"] = rvc_repo + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
     res = subprocess.run(cmd, cwd=rvc_repo, env=env, capture_output=True, text=True)
 
-    cov = _check_rvc_per_input_coverage(work_exp_dir, expected)
+    extra_lines = (res.stdout + "\n" + res.stderr).splitlines()
+    cov = _check_rvc_per_input_coverage(work_exp_dir, expected, extra_output_lines=extra_lines)
     passed = res.returncode == 0 and cov["all_inputs_covered"]
     return {
         "framework": "rvc",

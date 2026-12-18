@@ -79,17 +79,27 @@ def paired_bootstrap_ci(
 
 
 def _read_wav_mono(path: str) -> Tuple[np.ndarray, int]:
-    with wave.open(path, "rb") as w:
-        nch = w.getnchannels()
-        sr = w.getframerate()
-        sw = w.getsampwidth()
-        raw = w.readframes(w.getnframes())
-    if sw != 2:
-        raise ValueError(f"Expected PCM16 WAV: {path}")
-    pcm = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
-    if nch > 1:
-        pcm = np.mean(pcm.reshape(-1, nch), axis=1)
-    return pcm, sr
+    """Read mono float32 audio (supports IEEE float32 / PCM24 / PCM16 via soundfile, with PCM16 stdlib fallback)."""
+    try:
+        import soundfile as sf  # type: ignore[import-not-found]
+        data, sr = sf.read(path, dtype="float32", always_2d=True)
+        if data.size == 0 or not np.isfinite(data).all():
+            raise ValueError(f"Invalid or empty audio: {path}")
+        return np.mean(data, axis=1).astype(np.float32), int(sr)
+    except ImportError:
+        with wave.open(path, "rb") as w:
+            nch = w.getnchannels()
+            sr = w.getframerate()
+            sw = w.getsampwidth()
+            raw = w.readframes(w.getnframes())
+        if sw != 2:
+            raise ValueError(f"Expected PCM16 WAV (install soundfile for float/24-bit WAVs): {path}")
+        pcm = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
+        if nch > 1:
+            pcm = np.mean(pcm.reshape(-1, nch), axis=1)
+        if pcm.size == 0 or not np.isfinite(pcm).all():
+            raise ValueError(f"Invalid or empty audio: {path}")
+        return pcm, sr
 
 
 def _write_wav_mono(path: str, mono: np.ndarray, sr: int) -> None:
@@ -129,7 +139,7 @@ def select_deterministic_demo_ids(
 
 
 def package_demo_clip(wav_paths: Sequence[str], out_wav: str, max_sec: float = 10.5) -> Optional[Dict[str, Any]]:
-    """Concatenate selected eval utterances (with 0.35s silence gaps) into a <=10.5s demo WAV."""
+    """Concatenate selected eval utterances (with 0.35s silence gaps) into a <=max_sec PCM16 demo WAV."""
     chunks: List[np.ndarray] = []
     target_sr: Optional[int] = None
     total_samples = 0
@@ -143,9 +153,16 @@ def package_demo_clip(wav_paths: Sequence[str], out_wav: str, max_sec: float = 1
             target_sr = sr
         elif sr != target_sr:
             continue
+        max_samples = int(round(max_sec * target_sr))
         gap = np.zeros(int(round(0.35 * target_sr)), dtype=np.float32) if chunks else np.zeros(0, dtype=np.float32)
-        if total_samples + len(gap) + len(y) > int(round(max_sec * target_sr)) and chunks:
-            break
+        if total_samples + len(gap) + len(y) > max_samples:
+            if not chunks:
+                # Clamp an oversized first utterance cleanly with a 20ms cosine fade-out
+                y = y[:max_samples].copy()
+                fade = min(len(y), max(1, int(round(0.02 * target_sr))))
+                y[-fade:] *= np.linspace(1.0, 0.0, fade, dtype=np.float32)
+            else:
+                break
         if len(gap) > 0:
             chunks.append(gap)
             total_samples += len(gap)
@@ -173,7 +190,10 @@ def _load_ecapa_encoder(device: str):
     if not hasattr(torchaudio, "list_audio_backends"):
         torchaudio.list_audio_backends = lambda: ["soundfile"]  # type: ignore[attr-defined]
 
-    from speechbrain.inference.speaker import EncoderClassifier  # type: ignore[import-not-found]
+    try:
+        from speechbrain.inference.classifiers import EncoderClassifier  # type: ignore[import-not-found]
+    except ImportError:
+        from speechbrain.inference.speaker import EncoderClassifier  # type: ignore[import-not-found]
 
     clf = EncoderClassifier.from_hparams(
         source="speechbrain/spkrec-ecapa-voxceleb",
@@ -182,19 +202,8 @@ def _load_ecapa_encoder(device: str):
     )
 
     def _embed(wav_path: str) -> np.ndarray:
-        try:
-            import soundfile as sf  # type: ignore[import-not-found]
-            data, sr = sf.read(wav_path, dtype="float32", always_2d=True)
-            mono = data.mean(axis=1)
-            wav = torch.from_numpy(mono).unsqueeze(0)
-        except Exception:
-            try:
-                mono, sr = _read_wav_mono(wav_path)
-                wav = torch.from_numpy(mono).unsqueeze(0)
-            except Exception:
-                wav, sr = torchaudio.load(wav_path)
-                if wav.shape[0] > 1:
-                    wav = wav.mean(dim=0, keepdim=True)
+        mono, sr = _read_wav_mono(wav_path)
+        wav = torch.from_numpy(mono).unsqueeze(0)
         if sr != 16000:
             wav = torchaudio.functional.resample(wav, sr, 16000)
         with torch.no_grad():
@@ -249,19 +258,12 @@ def evaluate_tier2_arms(
 
         for src in bench["eval_sources"]:
             uid = src["utt_id"]
-            # Match converted file named <src_stem>.wav or containing <utt_id>
+            # Require exact <src_stem>.wav filename (no ambiguous substring matching)
             src_stem = os.path.splitext(src["filename"])[0]
             cand = os.path.join(adir, f"{src_stem}.wav")
             if not os.path.isfile(cand):
-                matches = [
-                    os.path.join(adir, fn)
-                    for fn in sorted(os.listdir(adir))
-                    if fn.endswith(".wav") and (src_stem in fn or uid in fn)
-                ]
-                cand = matches[0] if matches else ""
-            if not cand or not os.path.isfile(cand):
                 raise FileNotFoundError(
-                    f"Missing converted eval output for {uid} in arm {arm_name!r} ({adir})"
+                    f"Missing exact converted eval output {src_stem}.wav for {uid} in arm {arm_name!r} ({adir})"
                 )
 
             emb = embed_fn(cand)
@@ -333,13 +335,31 @@ def evaluate_tier2_arms(
                 ordered_demo_ids.append(uid)
         demo_dir = os.path.join(out_dir, "demo_samples_10s")
         os.makedirs(demo_dir, exist_ok=True)
+        # Choose a single shared utterance prefix (<=10.5s on baseline_arm) so all arms compare identical sentences
+        base_demo_ids: List[str] = []
+        acc_sec = 0.0
+        for uid in ordered_demo_ids:
+            if uid not in arm_reports[baseline_arm]["per_utterance"]:
+                continue
+            y_b, sr_b = _read_wav_mono(arm_reports[baseline_arm]["per_utterance"][uid]["wav_path"])
+            dur_b = len(y_b) / float(sr_b)
+            gap_b = 0.35 if base_demo_ids else 0.0
+            if base_demo_ids and acc_sec + gap_b + dur_b > 10.5:
+                break
+            base_demo_ids.append(uid)
+            acc_sec += gap_b + dur_b
         packaged: Dict[str, Any] = {}
         for arm_name, rep in arm_reports.items():
-            wavs = [rep["per_utterance"][uid]["wav_path"] for uid in ordered_demo_ids if uid in rep["per_utterance"]]
+            wavs = [rep["per_utterance"][uid]["wav_path"] for uid in base_demo_ids if uid in rep["per_utterance"]]
             packaged[arm_name] = package_demo_clip(
-                wavs, os.path.join(demo_dir, f"demo_{arm_name}_10s.wav")
+                wavs, os.path.join(demo_dir, f"demo_{arm_name}_10s.wav"), max_sec=10.5
             )
-        demo_info = {"selection": sel, "ordered_demo_ids": ordered_demo_ids, "files": packaged}
+        demo_info = {
+            "selection": sel,
+            "primary_clean_arm": primary_clean_arm,
+            "ordered_demo_ids": base_demo_ids,
+            "files": packaged,
+        }
 
     summary = {
         "evaluated_at": datetime.now(timezone.utc).isoformat(),
@@ -405,6 +425,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         help="Arm mapping as name=/path/to/converted_wavs (repeatable)",
     )
     parser.add_argument("--out-dir", required=True, help="Output directory for reports and 10s demos")
+    parser.add_argument("--primary-clean-arm", default="prismclean_core", help="Primary clean arm for non-cherry-picked demo selection")
     parser.add_argument("--whisper-model", default="small.en")
     parser.add_argument("--device", default="cuda")
     args = parser.parse_args(argv)
@@ -421,6 +442,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         arm_dirs,
         args.out_dir,
         whisper_model=args.whisper_model,
+        primary_clean_arm=args.primary_clean_arm,
         device=args.device,
     )
     return 0

@@ -200,6 +200,27 @@ class TestPhase3BenchmarkHarness(unittest.TestCase):
             cov_ok = verify_upstream_loaders._check_rvc_per_input_coverage(exp_dir, expected_inputs=2)
             self.assertTrue(cov_ok["all_inputs_covered"])
 
+            # Codex RVC log-error parser regressions (token-level zero-counter stripping)
+            self.assertEqual(
+                verify_upstream_loaders._find_rvc_log_errors(
+                    ["[Data slicing] Worker completed | Success: 9 | Failed: 0"]
+                ),
+                [],
+            )
+            self.assertTrue(verify_upstream_loaders._find_rvc_log_errors(["Failed: 1"]))
+            self.assertTrue(verify_upstream_loaders._find_rvc_log_errors(["Failed: 10"]))
+            self.assertTrue(
+                verify_upstream_loaders._find_rvc_log_errors(["Failed: 0 | RuntimeError: decoder"])
+            )
+            self.assertTrue(
+                verify_upstream_loaders._find_rvc_log_errors(["Traceback (most recent call last):"])
+            )
+            # Also verify subprocess extra_output_lines catch errors absent from preprocess.log
+            cov_subproc_err = verify_upstream_loaders._check_rvc_per_input_coverage(
+                exp_dir, expected_inputs=2, extra_output_lines=["Worker failed: 1"]
+            )
+            self.assertFalse(cov_subproc_err["all_inputs_covered"])
+
             # P1-8: F5 strict transcript mapper refuses a split sentence where 1 slice survived and 1 was quarantined!
             bench_p = os.path.join(td, "bench.json")
             with open(bench_p, "w", encoding="utf-8") as f:
@@ -264,13 +285,20 @@ class TestPhase3BenchmarkHarness(unittest.TestCase):
             self.assertIsNotNone(info)
             self.assertAlmostEqual(info["duration_sec"], 8.35, delta=0.05)
 
+            # Clamping oversized first utterance cleanly to <= max_sec
+            w_long = os.path.join(td, "long.wav")
+            _write_wav(w_long, np.ones(24000 * 15, dtype=np.float32) * 0.1, 24000)
+            info_long = eval_tier2_gpu.package_demo_clip([w_long], os.path.join(td, "demo_long.wav"), max_sec=10.5)
+            self.assertIsNotNone(info_long)
+            self.assertLessEqual(info_long["duration_sec"], 10.5)
+
     def test_colab_notebook_uses_checked_subprocesses_zero_bang_commands(self):
         nb_path = os.path.join(_BENCH_DIR, "PrismClean_Phase3_Colab.ipynb")
         with open(nb_path, "r", encoding="utf-8") as f:
             nb = json.load(f)
         self.assertEqual(nb["nbformat"], 4)
         code_cells = [c for c in nb["cells"] if c.get("cell_type") == "code"]
-        self.assertGreaterEqual(len(code_cells), 8)
+        self.assertGreaterEqual(len(code_cells), 9)
         for cell in code_cells:
             for ln in cell.get("source", []):
                 # P0-2: ZERO unchecked IPython '!' shell escapes allowed in code cells
@@ -280,6 +308,9 @@ class TestPhase3BenchmarkHarness(unittest.TestCase):
         self.assertIn("oracle_perfect_gate", all_src)
         self.assertIn("oracle_full_clean", all_src)
         self.assertIn("verify_upstream_loaders.py", all_src)
+        self.assertIn("run_seedvc_batch_infer.py", all_src)
+        self.assertIn("huggingface-hub==0.36.0", all_src)
+        self.assertIn("phase3_smoke_preflight", all_src)
         self.assertIn("eval_tier2_gpu.py", all_src)
 
 
