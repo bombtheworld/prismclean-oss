@@ -243,7 +243,9 @@ def verify_rvc(
         script = os.path.join(rvc_repo, "train", "preprocess.py")
 
     cmd = [sys.executable, script, trainset_dir, str(target_sr), "2", work_exp_dir, "False", "3.0"]
-    res = subprocess.run(cmd, cwd=rvc_repo, capture_output=True, text=True)
+    env = os.environ.copy()
+    env["PYTHONPATH"] = rvc_repo + (os.pathsep + env["PYTHONPATH"] if env.get("PYTHONPATH") else "")
+    res = subprocess.run(cmd, cwd=rvc_repo, env=env, capture_output=True, text=True)
 
     cov = _check_rvc_per_input_coverage(work_exp_dir, expected)
     passed = res.returncode == 0 and cov["all_inputs_covered"]

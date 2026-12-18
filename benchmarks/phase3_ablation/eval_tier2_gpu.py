@@ -168,6 +168,11 @@ def package_demo_clip(wav_paths: Sequence[str], out_wav: str, max_sec: float = 1
 def _load_ecapa_encoder(device: str):
     import torch  # type: ignore[import-not-found]
     import torchaudio  # type: ignore[import-not-found]
+
+    # torchaudio >= 2.9 removed list_audio_backends(), which SpeechBrain checks at import time
+    if not hasattr(torchaudio, "list_audio_backends"):
+        torchaudio.list_audio_backends = lambda: ["soundfile"]  # type: ignore[attr-defined]
+
     from speechbrain.inference.speaker import EncoderClassifier  # type: ignore[import-not-found]
 
     clf = EncoderClassifier.from_hparams(
@@ -177,9 +182,19 @@ def _load_ecapa_encoder(device: str):
     )
 
     def _embed(wav_path: str) -> np.ndarray:
-        wav, sr = torchaudio.load(wav_path)
-        if wav.shape[0] > 1:
-            wav = wav.mean(dim=0, keepdim=True)
+        try:
+            import soundfile as sf  # type: ignore[import-not-found]
+            data, sr = sf.read(wav_path, dtype="float32", always_2d=True)
+            mono = data.mean(axis=1)
+            wav = torch.from_numpy(mono).unsqueeze(0)
+        except Exception:
+            try:
+                mono, sr = _read_wav_mono(wav_path)
+                wav = torch.from_numpy(mono).unsqueeze(0)
+            except Exception:
+                wav, sr = torchaudio.load(wav_path)
+                if wav.shape[0] > 1:
+                    wav = wav.mean(dim=0, keepdim=True)
         if sr != 16000:
             wav = torchaudio.functional.resample(wav, sr, 16000)
         with torch.no_grad():
