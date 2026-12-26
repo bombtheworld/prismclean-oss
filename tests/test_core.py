@@ -644,6 +644,36 @@ class TestPrismCleanCore(unittest.TestCase):
             self.assertFalse(np.allclose(w1[:2000], w2[:2000], atol=1e-2))
             self.assertFalse(np.allclose(w3[:2000], w4[:2000], atol=1e-2))
 
+    def test_v1_1_bandlimited_broadband_hiss_caught_without_flagging_sibilant_speech(self):
+        """v1.1 regression: band-limited 350-5500 Hz broadband hiss must be flagged by core DSP while clean sibilant speech passes."""
+        sr = 24000
+        n = sr * 3
+        rng = np.random.default_rng(2026)
+        ad = AudioVocalAdapter(target_sr=sr)
+
+        # 1. Band-limited broadband hiss (350-5500 Hz) that previously bypassed whole-slice FFT flatness
+        raw = rng.normal(0.0, 1.0, size=n)
+        spec = np.fft.rfft(raw)
+        freqs = np.fft.rfftfreq(n, 1.0 / sr)
+        spec[(freqs < 350.0) | (freqs > 5500.0)] = 0.0
+        hiss = np.fft.irfft(spec, n=n)
+        hiss = (hiss / (np.sqrt(np.mean(hiss ** 2)) + 1e-9) * 0.12).astype(np.float32)
+        feats_hiss, flags_hiss = ad._compute_slice_features(np.stack([hiss, hiss], axis=1), sr)
+        self.assertGreater(feats_hiss["spectral_flatness"], ad.max_spectral_flatness)
+        self.assertTrue(any("宽带气声/底噪过高" in f for f in flags_hiss), f"Expected flatness flag, got {flags_hiss}")
+
+        # 2. Clean gliding harmonic speech with 25% unvoiced /s/ bursts must stay well below threshold
+        t = np.linspace(0.0, 3.0, n, endpoint=False)
+        f0 = 260.0 + 40.0 * np.sin(2.0 * np.pi * 1.1 * t)
+        phase = 2.0 * np.pi * np.cumsum(f0) / sr
+        speech = sum((1.0 / (h ** 0.8)) * np.sin(h * phase) for h in range(2, 12))
+        speech = (speech / (np.sqrt(np.mean(speech ** 2)) + 1e-9) * 0.14).astype(np.float32)
+        speech[: int(0.4 * sr)] = rng.normal(0.0, 0.05, size=int(0.4 * sr)).astype(np.float32)
+        speech[int(1.5 * sr) : int(1.85 * sr)] = rng.normal(0.0, 0.05, size=int(0.35 * sr)).astype(np.float32)
+        feats_sp, flags_sp = ad._compute_slice_features(np.stack([speech, speech], axis=1), sr)
+        self.assertLess(feats_sp["spectral_flatness"], 0.10)
+        self.assertEqual(flags_sp, [], f"Clean sibilant speech unexpectedly flagged: {flags_sp}")
+
 
 if __name__ == "__main__":
     unittest.main()

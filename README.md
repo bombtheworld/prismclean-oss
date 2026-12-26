@@ -131,7 +131,7 @@ Full reproducible harness and raw JSON outputs live in [benchmarks/phase3_ablati
 | `side_mid_ratio` & `lr_corr` | Stereo Side/Mid RMS ratio and L/R Pearson correlation | Flags wide stereo harmony/reverb bleed; naturally `0.0 / 1.0` for mono inputs. |
 | `low_mid_ratio` | Spectral energy share in `120–300 Hz` | Catches bass/backing bleed on higher voices; raise `--max-low-mid-ratio` for deep bass/baritone voices. |
 | `vocal_core_ratio` & `high_air_ratio` | Energy share in `300–4000 Hz` and `> 4000 Hz` | Tracks tonal balance and muffled vs bright recordings. |
-| `spectral_flatness` | Geometric-to-arithmetic mean power ratio (`300–6000 Hz`) | Separates tonal vocals from broadband noise/breaths; steady low-SNR hiss may require `--speaker-filter` in v1.0. |
+| `spectral_flatness` | Median active-frame geometric-to-arithmetic mean power ratio (`400–4000 Hz`, 50 ms Hann / 25 ms hop) | Separates tonal vocals from broadband noise/breaths, including band-limited hiss (v1.1 fix); immune to brief unvoiced `/s/` consonants. |
 
 > **Important Note**: Default thresholds are practical starting heuristics tuned for pop/speech lead vocals, not universal ground truth across all voices (e.g. deep bass voices or whisper ASMR). Always inspect `report.html` or `prismclean studio` and adjust thresholds to match your target speaker.
 
@@ -140,7 +140,7 @@ See [ARCHITECTURE.md](./ARCHITECTURE.md) for the full design record:
 - **Phase 1 (Done)**: Clean Core & Non-Destructive Quality Gate (`PrismCleanNet`, reversible trimming, 60 ms safety collar).
 - **Phase 2 (Done)**: Pluggable speaker/timbre filter (`mfcc`, `resemblyzer`, `speechbrain`), verified `seed-vc` / `rvc` / `f5-tts` exporters, and zero-dependency `prismclean studio` Web Audit UI.
 - **Phase 3 (Done)**: Open-licensed LibriTTS-R ablation benchmark + real upstream runtime verification for all 3 frameworks on Google Colab Pro L4 GPU.
-- **Phase 4 (v1.0 → v2.0)**: Bilingual v1.0 launch + GitHub Pages showcase (`docs/index.html`) → next: v1.1 core broadband-hiss detector & singing-voice RVC/OpenSinger ablation → v2.0 lightweight (`3M–8M`) frame-level neural quality & boundary model (`PrismClean-FrameGuard`).
+- **Phase 4 (v1.0 → v1.1 → v2.0)**: Bilingual `v1.0.0` launch + GitHub Pages showcase (`docs/index.html`) → **`v1.1.0` (Done)**: fixed core DSP band-limited broadband-hiss blind spot via active-frame median spectral flatness (`400–4000 Hz`) → next: singing-voice RVC/OpenSinger ablation & v2.0 lightweight (`3M–8M`) frame-level neural quality & boundary model (`PrismClean-FrameGuard`).
 
 ## License & Attribution
 - PrismClean source code: **MIT License** ([LICENSE](./LICENSE)).

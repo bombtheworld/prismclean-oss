@@ -51,5 +51,6 @@
 
 ### Phase 4 (Days 12–14 · Launch → v2.0 Colab Original Model)
 - [x] Upgrade exporter receipt metadata with verified upstream commit SHAs (`verification_scope` runtime-verified), bump package to `v1.0.0`, publish bilingual `README.md` / `README_ZH.md`, and build zero-dependency interactive GitHub Pages showcase (`docs/index.html`).
-- [ ] Publish public GitHub `v1.0.0` release & gather community feedback from RVC / Seed-VC / F5-TTS trainers.
-- [ ] v1.1 / v2.0: Add standalone broadband-hiss core DSP gate + multi-seed singing-voice ablation (OpenSinger / GTSinger + RVC), then leverage Google Colab Pro GPU + Google Drive to train and publish original lightweight (`3M–8M` params) frame-level neural quality & defect-boundary model **`PrismClean-FrameGuard`** on 100% open-licensed corpora.
+- [x] Publish public GitHub `v1.0.0` release + live GitHub Pages showcase (`https://bombtheworld.github.io/prismclean-oss/`).
+- [x] `v1.1.0`: Fixed Phase 3 `core` DSP band-limited broadband-hiss blind spot (replaced whole-slice `300–6000 Hz` FFT flatness with active-frame median spectral flatness in `400–4000 Hz`, 47/47 tests passing).
+- [ ] v1.5 / v2.0: Multi-seed singing-voice ablation (OpenSinger / GTSinger + RVC), then leverage Google Colab Pro GPU + Google Drive to train and publish original lightweight (`3M–8M` params) frame-level neural quality & defect-boundary model **`PrismClean-FrameGuard`** on 100% open-licensed corpora.

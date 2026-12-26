@@ -44,7 +44,7 @@ from prismclean.exporters import (
 )
 from prismclean.studio import create_studio_server, run_studio
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"
 
 __all__ = [
     "__version__",

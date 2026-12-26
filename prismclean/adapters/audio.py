@@ -715,7 +715,7 @@ class AudioVocalAdapter(DatasetAdapter):
             ("low_mid_ratio", "低中频能量占比 (120-300Hz)", 2.2),
             ("vocal_core_ratio", "人声核心频段占比 (300-4000Hz)", 1.5),
             ("high_air_ratio", "高频空气感占比 (>4kHz)", 0.8),
-            ("spectral_flatness", "频谱平坦度 (300-6000Hz)", 1.3),
+            ("spectral_flatness", "频谱平坦度 (400-4000Hz 活动帧中位)", 1.3),
             ("crest_factor_db", "动态峰值因子 (Crest dB)", 0.8),
         ]
 
@@ -869,14 +869,42 @@ class AudioVocalAdapter(DatasetAdapter):
         vocal_core_ratio = float(np.sum(spec[(freqs >= 300) & (freqs < 4000)]) / tot_e)
         high_air_ratio = float(np.sum(spec[freqs >= 4000]) / tot_e)
 
-        vband_mask = (freqs >= 300) & (freqs <= 6000)
-        if np.any(vband_mask):
-            vband = spec[vband_mask] + 1e-12
-            geom_mean = math.exp(float(np.mean(np.log(vband))))
-            arith_mean = float(np.mean(vband))
-            spectral_flatness = geom_mean / (arith_mean + 1e-12)
+        # Frame-level median spectral flatness over active frames in the 400-4000 Hz vocal core.
+        # Computing flatness per 50ms frame (25ms hop) avoids band-edge zero-bin poisoning on
+        # band-limited hiss (e.g. 350-5500 Hz) and prevents transient unvoiced consonants (/s/, /f/)
+        # from falsely flagging clean speech.
+        sf_win = max(64, int(round(sr * 0.05)))
+        sf_hop = max(16, int(round(sr * 0.025)))
+        if len(mid) >= sf_win:
+            nf = 1 + (len(mid) - sf_win) // sf_hop
+            stride = mid.strides[0]
+            frames = np.lib.stride_tricks.as_strided(
+                mid, shape=(nf, sf_win), strides=(sf_hop * stride, stride)
+            )
+            f_rms = np.sqrt(np.mean(frames ** 2, axis=1))
+            active_mask = f_rms >= max(1e-5, float(np.max(f_rms)) * 0.15)
+            if np.any(active_mask):
+                f_hann = np.hanning(sf_win)
+                f_spec = np.abs(np.fft.rfft(frames[active_mask] * f_hann[None, :], axis=1)) ** 2
+                f_freqs = np.fft.rfftfreq(sf_win, 1.0 / sr)
+                vband_mask = (f_freqs >= 400.0) & (f_freqs <= 4000.0)
+                if np.any(vband_mask):
+                    vband = f_spec[:, vband_mask] + 1e-12
+                    f_sf = np.exp(np.mean(np.log(vband), axis=1)) / (np.mean(vband, axis=1) + 1e-12)
+                    spectral_flatness = float(np.median(f_sf))
+                else:
+                    spectral_flatness = 1.0
+            else:
+                spectral_flatness = 0.0
         else:
-            spectral_flatness = 1.0
+            vband_mask = (freqs >= 400.0) & (freqs <= 4000.0)
+            if np.any(vband_mask):
+                vband = spec[vband_mask] + 1e-12
+                geom_mean = math.exp(float(np.mean(np.log(vband))))
+                arith_mean = float(np.mean(vband))
+                spectral_flatness = geom_mean / (arith_mean + 1e-12)
+            else:
+                spectral_flatness = 0.0
         crest_factor_db = peak_db - rms_db
 
         features = {

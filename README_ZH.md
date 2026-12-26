@@ -127,7 +127,7 @@ prismclean clean ./raw_audio --out ./outputs/run_01 --speaker-backend speechbrai
 - **Phase 1（已完成）**：无损核心质量门（`PrismCleanNet`、采样级可逆修剪、`60 ms` 安全缓冲边）。
 - **Phase 2（已完成）**：可插拔声纹/音色一致性过滤、三大导出器（`seed-vc` / `rvc` / `f5-tts`）与零依赖 `prismclean studio`。
 - **Phase 3（已完成）**：LibriTTS-R 公开数据集消融实测 + Colab Pro L4 三大上游加载器真实运行验证。
-- **Phase 4（v1.0 → v2.0）**：双语 v1.0 发布与交互式展示页（`docs/index.html`）→ v1.1 补强核心宽带平稳底噪检测与 OpenSinger/RVC 歌声重污染评测 → v2.0 开源轻量帧级神经质检模型 `PrismClean-FrameGuard`（3M–8M 参数）。
+- **Phase 4（v1.0 → v1.1 → v2.0）**：双语 `v1.0.0` 发布与交互式展示页（`docs/index.html`）→ **`v1.1.0`（已完成）**：将核心 `spectral_flatness` 升级为 `400–4000 Hz` 活动帧中位平坦度，彻底修复 Phase 3 暴露的带限宽带底噪漏检盲区 → 下一步：OpenSinger/RVC 歌声重污染评测与 v2.0 开源轻量帧级神经质检模型 `PrismClean-FrameGuard`（3M–8M 参数）。
 
 ## 开源协议与致谢
 - PrismClean 代码基于 **MIT License** 开源（[LICENSE](./LICENSE)）。
