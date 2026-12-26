@@ -1,7 +1,7 @@
 # PrismClean · 语音训练数据质检门与无损自动修剪器
 
 <p align="center">
-  <a href="./README.md">English</a> · <strong>简体中文</strong> · <a href="./ARCHITECTURE.md">架构与路线图</a> · <a href="./benchmarks/phase3_ablation/README.md">Phase 3 评测详情</a>
+  <a href="./README.md">English</a> · <strong>简体中文</strong> · <a href="https://bombtheworld.github.io/prismclean-oss/">在线交互展示页</a> · <a href="./ARCHITECTURE.md">架构与路线图</a> · <a href="./benchmarks/phase3_ablation/README.md">Phase 3 评测详情</a>
 </p>
 
 > **别再把 GPU 训练算力浪费在脏音频切片上了。**  
@@ -34,6 +34,8 @@ PrismClean 会自动扫描音频目录，通过自监督鲁棒掩码去噪自编
 ## 30 秒快速上手
 
 ```bash
+git clone https://github.com/bombtheworld/prismclean-oss.git
+cd prismclean-oss
 pip install -e .
 
 # 1. 清洗单人声训练目录（强烈推荐开启 --speaker-filter！）

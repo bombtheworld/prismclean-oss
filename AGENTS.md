@@ -1,6 +1,6 @@
 # AGENTS.md — PrismClean OSS
 
-Shared engineering rules for both **Antigravity** and **Codex (`gpt-6.3-astra`, `medium`)** working in this repository (`prismclean-oss`).
+Shared engineering rules for agents working in this repository (`prismclean-oss`).
 
 - Read `ARCHITECTURE.md` and `GEMINI.md` before proposing or modifying code.
 - **Adversarial Integrity**: Do not flatter or blindly agree with the other agent. Challenge weak assumptions, hidden failure modes, unverified thresholds, or fake compatibility with concrete evidence.

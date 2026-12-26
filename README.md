@@ -1,7 +1,7 @@
 # PrismClean · Voice Training Data Quality Gate & Non-Destructive Auto-Cutter
 
 <p align="center">
-  <strong>English</strong> · <a href="./README_ZH.md">简体中文</a> · <a href="./ARCHITECTURE.md">Architecture & Roadmap</a> · <a href="./benchmarks/phase3_ablation/README.md">Phase 3 Benchmark</a>
+  <strong>English</strong> · <a href="./README_ZH.md">简体中文</a> · <a href="https://bombtheworld.github.io/prismclean-oss/">Interactive Showcase</a> · <a href="./ARCHITECTURE.md">Architecture & Roadmap</a> · <a href="./benchmarks/phase3_ablation/README.md">Phase 3 Benchmark</a>
 </p>
 
 > **Stop wasting GPU training runs on dirty audio slices.**  
@@ -34,6 +34,8 @@ PrismClean audits your folder, learns the clean acoustic manifold via a self-sup
 ## Quick Start
 
 ```bash
+git clone https://github.com/bombtheworld/prismclean-oss.git
+cd prismclean-oss
 pip install -e .
 
 # 1. Clean a single-speaker raw vocal/speech folder (strongly recommend --speaker-filter!)

@@ -10,7 +10,7 @@ Read `ARCHITECTURE.md` first whenever starting a new session in this workspace. 
 ## 2. 2+1 Adversarial Cowork Protocol (Antigravity + Codex)
 - **Builder / Lead (Antigravity)**: Owns architecture implementation, CLI/UI engineering, and baseline tests.
 - **Independent Adversarial Supervisor (Codex CLI via global `codex-cowork` skill)**:
-  - Pinned model & effort: `gpt-6.3-astra` with `model_reasoning_effort=medium` (`~/.gemini/config/skills/codex-cowork/scripts/codex_chat.py`).
+  - The cowork helper may pin a model and reasoning effort; keep those values in the helper configuration rather than treating them as repository engineering rules (`~/.gemini/config/skills/codex-cowork/scripts/codex_chat.py`).
   - Role: **NOT a rubber-stamp diff reviewer.** Codex independently defines edge-case counterexamples, acceptance criteria, and spot-checks real outputs before milestones are declared done.
 - **Anti-Sycophancy Iron Rule**:
   - Never flatter, blindly agree, or silently fold when the other agent disagrees.
