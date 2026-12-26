@@ -609,7 +609,9 @@ class F5TTSExporter(DatasetExporter):
                         "metadata.csv stores absolute paths for prepare_csv_wavs.py compatibility. "
                         "If you move this dataset folder, run `prismclean export --format f5-tts --relocate <dir>`."
                     ),
-                    "verification_scope": "source_contract_and_parser_verified",
+                    "verification_scope": "upstream_prepare_csv_wavs_runtime_verified",
+                    "verified_commit_sha": "aed054c8d7f5f2ad1d9e87901b45bb8b1edbe3ba",
+                    "verified_date": "2026-12-18",
                 },
                 "manifest_path": manifest.manifest_path,
                 "manifest_sha256": manifest.manifest_sha256,

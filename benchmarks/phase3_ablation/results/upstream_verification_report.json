@@ -1,0 +1,80 @@
+{
+  "verified_at": "2026-12-18T03:57:58.543513+00:00",
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch": "2.14.1+cu130"
+  },
+  "results": [
+    {
+      "framework": "seed-vc",
+      "repository": "https://github.com/Plachtaa/seed-vc",
+      "commit_sha": "51383efd921027683c89e5348211d93ff12ac2a8",
+      "loader": "data/ft_dataset.py (FT_Dataset, fallback retry disabled)",
+      "target_sr": 22050,
+      "exported_count": 19,
+      "ingested_result": {
+        "dataset_len": 19,
+        "discovered_attr": "data",
+        "discovered_exact_match": true,
+        "loaded_without_retry": 19
+      },
+      "returncode": 0,
+      "stderr_tail": "",
+      "passed": true
+    },
+    {
+      "framework": "rvc",
+      "repository": "https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI",
+      "commit_sha": "81eed5e8f68b6bed1789f682fe78cdd324495afc",
+      "loader": "train/preprocess.py",
+      "target_sr": 40000,
+      "command": [
+        "/usr/bin/python3",
+        "-m",
+        "train.preprocess",
+        "/content/prismclean_work/upstream_verify/export_rvc/trainset",
+        "40000",
+        "2",
+        "/content/prismclean_work/upstream_verify/rvc_exp",
+        "False",
+        "3.0"
+      ],
+      "exported_count": 19,
+      "produced_0_gt_wavs": 34,
+      "produced_1_16k_wavs": 34,
+      "covered_input_indices": 19,
+      "missing_gt_input_indices": [],
+      "missing_16k_input_indices": [],
+      "preprocess_log_errors": [],
+      "all_inputs_covered": true,
+      "returncode": 0,
+      "stderr_tail": "",
+      "passed": true
+    },
+    {
+      "framework": "f5-tts",
+      "repository": "https://github.com/SWivid/F5-TTS",
+      "commit_sha": "aed054c8d7f5f2ad1d9e87901b45bb8b1edbe3ba",
+      "loader": "src/f5_tts/train/datasets/prepare_csv_wavs.py",
+      "target_sr": 24000,
+      "command": [
+        "/usr/bin/python3",
+        "/content/prismclean_work/upstream_repos/f5-tts/src/f5_tts/train/datasets/prepare_csv_wavs.py",
+        "/content/prismclean_work/upstream_verify/export_f5_tts/metadata.csv",
+        "/content/prismclean_work/upstream_verify/f5_work/prepared_f5"
+      ],
+      "exported_count": 19,
+      "ingested_duration_entries": 19,
+      "artifacts_present": {
+        "raw.arrow": true,
+        "duration.json": true,
+        "vocab.txt": true
+      },
+      "returncode": 0,
+      "stderr_tail": "/usr/local/lib/python3.13/dist-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.\n  warnings.warn(\n\nProcessing chunk 1/1:   0%|          | 0/19 [00:00<?, ?it/s]\nProcessing chunk 1/1: 100%|██████████| 19/19 [00:00<00:00, 21405.26it/s]\n\nConverting texts to pinyin:   0%|          | 0/1 [00:00<?, ?it/s]\nConverting texts to pinyin: 100%|██████████| 1/1 [00:00<00:00, 1908.24it/s]\n\nWriting to raw.arrow ...:   0%|          | 0/19 [00:00<?, ?it/s]\nWriting to raw.arrow ...: 100%|██████████| 19/19 [00:00<00:00, 396476.50it/s]",
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

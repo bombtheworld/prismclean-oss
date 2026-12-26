@@ -196,10 +196,12 @@ class RVCExporter(DatasetExporter):
                 "exported_at": datetime.now(timezone.utc).isoformat(),
                 "upstream_contract": {
                     "repository": "https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI",
-                    "loader": "train/preprocess.py (PreProcess.pipeline_mp_inp_dir)",
+                    "loader": "train/preprocess.py (python -m train.preprocess)",
                     "directory_policy": "strict flat directory containing ONLY ASCII-safe .wav files (zero hidden/non-audio files)",
                     "prismclean_profile": f"PCM16 mono WAV @ {self.target_sr} Hz",
-                    "verification_scope": "source_contract_and_parser_verified",
+                    "verification_scope": "upstream_preprocess_runtime_verified",
+                    "verified_commit_sha": "81eed5e8f68b6bed1789f682fe78cdd324495afc",
+                    "verified_date": "2026-12-18",
                 },
                 "manifest_path": manifest.manifest_path,
                 "manifest_sha256": manifest.manifest_sha256,
@@ -218,7 +220,7 @@ class RVCExporter(DatasetExporter):
                     sum(item["duration_sec"] for item in exported_items), 3
                 ),
                 "recommended_command": (
-                    f"python infer/modules/train/preprocess.py \"{final_trainset_dir}\" "
+                    f"python -m train.preprocess \"{final_trainset_dir}\" "
                     f"{self.target_sr} 4 \"logs/my_experiment\" False 3.0"
                 ),
                 "exported": exported_items,

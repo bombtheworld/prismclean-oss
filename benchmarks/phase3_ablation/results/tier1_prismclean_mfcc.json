@@ -1,0 +1,157 @@
+{
+  "arm_name": "prismclean_mfcc",
+  "benchmark_manifest": "/content/prismclean_work/benchmark/benchmark_manifest.json",
+  "prismclean_manifest": "/content/prismclean_work/run_mfcc/manifest.json",
+  "speaker_filter_config": {
+    "enabled": true,
+    "min_sim": 0.78,
+    "min_ref_slices": 3,
+    "reference_path": null,
+    "embedder": {
+      "backend": "mfcc",
+      "role": "Acoustic timbre/channel consistency proxy (NOT neural speaker verification)",
+      "is_neural_verification": false,
+      "default_min_sim": 0.78,
+      "dsp_params": {
+        "frame_win_sec": 0.025,
+        "frame_hop_sec": 0.01,
+        "n_mels": 40,
+        "fmin_hz": 80.0,
+        "fmax_hz": 7600.0,
+        "log_floor": 1e-10,
+        "n_mfcc": 20,
+        "drop_c0": true,
+        "dct_norm": "ortho",
+        "lifter_q": 22.0,
+        "pre_emphasis": 0.97,
+        "activity_rel_db": 25.0,
+        "activity_abs_db": -45.0,
+        "min_active_frames": 15,
+        "std_weight": 0.5,
+        "min_signal_rms": 1e-05
+      },
+      "limitations": [
+        "Pure-NumPy MFCC statistics are a timbre/channel consistency proxy, NOT verified neural speaker identity.",
+        "Microphone/EQ/room-reverb differences on the same speaker can shift MFCCs more than speaker changes.",
+        "Energy-based frame selection isolates active segments and does NOT establish voicing/pitch.",
+        "Unit-RMS pre-normalization and C0 removal reduce direct loudness sensitivity but do not guarantee strict gain invariance under noise-floor or quantization shifts.",
+        "Two distinct speakers with similar vocal tract timbre may remain above threshold; use a neural backend (e.g. resemblyzer/speechbrain) when high-precision speaker verification is needed."
+      ]
+    },
+    "run_result": {
+      "status": "applied",
+      "backend": "mfcc",
+      "is_neural_verification": false,
+      "centroid_source": "dataset_medoid_irls_loo",
+      "min_sim": 0.78,
+      "eligible_count": 27,
+      "valid_embed_count": 37,
+      "outlier_count": 10,
+      "abstain_reason": null,
+      "scoring_mode": "exact_loo_irls",
+      "dominant_population_assumption": "Dataset centroid assumes the target speaker forms the strict majority (>50%) of acoustically clean slices. For mixed/multi-speaker folders, supply --speaker-ref.",
+      "min_ref_slices": 3,
+      "irls_iters": 5,
+      "medoid_max_candidates": 512,
+      "block_size": 256,
+      "threshold_rule": "cosine_similarity < min_sim"
+    }
+  },
+  "confusion_matrix": {
+    "tp": 15,
+    "fp": 1,
+    "tn": 19,
+    "fn": 1
+  },
+  "metrics": {
+    "overall_precision": 0.9375,
+    "overall_recall": 0.9375,
+    "overall_f1": 0.9375,
+    "clean_false_positive_rate": 0.05,
+    "acoustic_defect_recall": 1.0,
+    "off_speaker_impostor_recall": 0.75
+  },
+  "by_category": {
+    "broadband_noise_breath": {
+      "total": 3,
+      "caught": 3,
+      "kept": 0,
+      "quarantine_or_drop_rate": 1.0
+    },
+    "clean": {
+      "total": 10,
+      "caught": 0,
+      "kept": 10,
+      "quarantine_or_drop_rate": 0.0
+    },
+    "clean_dirty_edges": {
+      "total": 10,
+      "caught": 1,
+      "kept": 9,
+      "quarantine_or_drop_rate": 0.1
+    },
+    "hard_clipping": {
+      "total": 3,
+      "caught": 3,
+      "kept": 0,
+      "quarantine_or_drop_rate": 1.0
+    },
+    "low_mid_rumble": {
+      "total": 3,
+      "caught": 3,
+      "kept": 0,
+      "quarantine_or_drop_rate": 1.0
+    },
+    "off_speaker_impostor": {
+      "total": 4,
+      "caught": 3,
+      "kept": 1,
+      "quarantine_or_drop_rate": 0.75
+    },
+    "wide_stereo_bleed": {
+      "total": 3,
+      "caught": 3,
+      "kept": 0,
+      "quarantine_or_drop_rate": 1.0
+    }
+  },
+  "trim_boundary_audit": {
+    "total_clean_dirty_edges": 10,
+    "retained_intact_single_slice": 9,
+    "retained_split_or_partial": 0,
+    "dropped_or_quarantined": 1,
+    "mean_injected_padding_removed_pct": 99.39,
+    "median_injected_padding_removed_pct": 99.36,
+    "mean_head_orig_clip_encroachment_ms": 1.44,
+    "mean_tail_orig_clip_encroachment_ms": 137.2,
+    "max_orig_clip_encroachment_ms": 187.21,
+    "mean_interior_gap_removed_ms_on_splits": 0.0,
+    "note": "Encroachment measures trimming inside the original uncorrupted LibriTTS-R clip boundaries (an upper bound on speech trimming, since original clips may contain natural edge silence). True speech intelligibility is independently measured by Whisper WER in Tier 2."
+  },
+  "signal_hygiene": {
+    "dirty_raw_rms_std_db": 4.501,
+    "kept_rms_std_db": 0.028,
+    "dirty_raw_mean_clip_rate": 0.031467,
+    "kept_mean_clip_rate": 0.0,
+    "kept_max_clip_rate": 0.0
+  },
+  "leaked_corrupted_files": [
+    {
+      "filename": "clip_030.wav",
+      "category": "off_speaker_impostor",
+      "kept_slice_ids": [
+        "clip_030_slice_002"
+      ],
+      "speaker_id": "2086"
+    }
+  ],
+  "dropped_clean_files": [
+    {
+      "filename": "clip_007.wav",
+      "category": "clean_dirty_edges",
+      "reasons": [
+        "低中频能量过高 (49% > 48%)"
+      ]
+    }
+  ]
+}

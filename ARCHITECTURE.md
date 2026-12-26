@@ -45,9 +45,11 @@
 - [x] Pass 42 unit & adversarial tests (`tests/test_core.py` + `tests/test_phase2.py`, including dedicated regressions for all 7 defects identified during Codex's independent Round 2/3 adversarial audit).
 
 ### Phase 3 (Days 9–11 · Google Colab Pro GPU + Google Drive) — Public Open-Licensed Ablation Proof
-- [ ] Run a 100% open-licensed ablation experiment (e.g., LibriTTS-R / VCTK / OpenSinger / GTSinger + controlled synthetic corruption) comparing raw dirty dataset vs PrismClean-purified dataset on real downstream fine-tuning.
-- [ ] Publish reproducible numbers + 10-second Before/After audio samples for README / GitHub Pages.
+- [x] Built strictly chapter-disjoint, speaker-disjoint, equal-size open-licensed benchmark harness on **LibriTTS-R `dev-clean` (CC BY 4.0)** (`benchmarks/phase3_ablation/`) and passed Codex adversarial review (all 2 P0 + 6 P1 audit items resolved and regression-tested in `tests/test_phase3_benchmark.py`).
+- [x] Executed full end-to-end runtime verification on Google Colab Pro L4 (`Python 3.13.18`, `PyTorch 2.14.1+cu130`, 2026-12-18) against real upstream repositories — **3/3 PASSED** (`Plachtaa/seed-vc@51383efd`, `RVC-Project@81eed5e8`, `SWivid/F5-TTS@aed054c8`; saved in `benchmarks/phase3_ablation/results/upstream_verification_report.json`).
+- [x] Completed Tier 1 default-threshold audit (`F1 = 0.741` core / `0.938` zero-dep MFCC / `0.970` Resemblyzer; `99.4%` dirty-edge padding removed; `0.000%` clip rate) and Tier 2 downstream 400-step Seed-VC fine-tuning ablation (independent ECAPA-TDNN SECS + Whisper `small.en` WER), transparently documenting both the `--speaker-filter` recommendation and single-seed speech-benchmark limitations (`benchmarks/phase3_ablation/results/`).
 
 ### Phase 4 (Days 12–14 · Launch → v2.0 Colab Original Model)
-- [ ] Launch clean bilingual (EN / ZH) GitHub v1.0 release.
-- [ ] Based on real community feedback, leverage Google Colab Pro GPU (T4/L4) + Google Drive to train and publish original lightweight (`3M–8M` params) frame-level neural quality & defect-boundary model **`PrismClean-FrameGuard`** on 100% open-licensed corpora.
+- [x] Upgrade exporter receipt metadata with verified upstream commit SHAs (`verification_scope` runtime-verified), bump package to `v1.0.0`, publish bilingual `README.md` / `README_ZH.md`, and build zero-dependency interactive GitHub Pages showcase (`docs/index.html`).
+- [ ] Publish public GitHub `v1.0.0` release & gather community feedback from RVC / Seed-VC / F5-TTS trainers.
+- [ ] v1.1 / v2.0: Add standalone broadband-hiss core DSP gate + multi-seed singing-voice ablation (OpenSinger / GTSinger + RVC), then leverage Google Colab Pro GPU + Google Drive to train and publish original lightweight (`3M–8M` params) frame-level neural quality & defect-boundary model **`PrismClean-FrameGuard`** on 100% open-licensed corpora.

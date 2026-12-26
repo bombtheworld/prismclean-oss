@@ -1,0 +1,127 @@
+{
+  "arm_name": "prismclean_resemblyzer",
+  "benchmark_manifest": "/content/prismclean_work/benchmark/benchmark_manifest.json",
+  "prismclean_manifest": "/content/prismclean_work/run_resemblyzer/manifest.json",
+  "speaker_filter_config": {
+    "enabled": true,
+    "min_sim": 0.68,
+    "min_ref_slices": 3,
+    "reference_path": null,
+    "embedder": {
+      "backend": "resemblyzer",
+      "role": "Neural d-vector speaker embedding (Resemblyzer GE2E)",
+      "is_neural_verification": true,
+      "default_min_sim": 0.68,
+      "weights_path": null,
+      "limitations": [
+        "GE2E d-vectors are trained primarily on speech; extreme singing styles may exhibit higher intra-speaker spread."
+      ]
+    },
+    "run_result": {
+      "status": "applied",
+      "backend": "resemblyzer",
+      "is_neural_verification": true,
+      "centroid_source": "dataset_medoid_irls_loo",
+      "min_sim": 0.68,
+      "eligible_count": 27,
+      "valid_embed_count": 37,
+      "outlier_count": 12,
+      "abstain_reason": null,
+      "scoring_mode": "exact_loo_irls",
+      "dominant_population_assumption": "Dataset centroid assumes the target speaker forms the strict majority (>50%) of acoustically clean slices. For mixed/multi-speaker folders, supply --speaker-ref.",
+      "min_ref_slices": 3,
+      "irls_iters": 5,
+      "medoid_max_candidates": 512,
+      "block_size": 256,
+      "threshold_rule": "cosine_similarity < min_sim"
+    }
+  },
+  "confusion_matrix": {
+    "tp": 16,
+    "fp": 1,
+    "tn": 19,
+    "fn": 0
+  },
+  "metrics": {
+    "overall_precision": 0.9412,
+    "overall_recall": 1.0,
+    "overall_f1": 0.9697,
+    "clean_false_positive_rate": 0.05,
+    "acoustic_defect_recall": 1.0,
+    "off_speaker_impostor_recall": 1.0
+  },
+  "by_category": {
+    "broadband_noise_breath": {
+      "total": 3,
+      "caught": 3,
+      "kept": 0,
+      "quarantine_or_drop_rate": 1.0
+    },
+    "clean": {
+      "total": 10,
+      "caught": 0,
+      "kept": 10,
+      "quarantine_or_drop_rate": 0.0
+    },
+    "clean_dirty_edges": {
+      "total": 10,
+      "caught": 1,
+      "kept": 9,
+      "quarantine_or_drop_rate": 0.1
+    },
+    "hard_clipping": {
+      "total": 3,
+      "caught": 3,
+      "kept": 0,
+      "quarantine_or_drop_rate": 1.0
+    },
+    "low_mid_rumble": {
+      "total": 3,
+      "caught": 3,
+      "kept": 0,
+      "quarantine_or_drop_rate": 1.0
+    },
+    "off_speaker_impostor": {
+      "total": 4,
+      "caught": 4,
+      "kept": 0,
+      "quarantine_or_drop_rate": 1.0
+    },
+    "wide_stereo_bleed": {
+      "total": 3,
+      "caught": 3,
+      "kept": 0,
+      "quarantine_or_drop_rate": 1.0
+    }
+  },
+  "trim_boundary_audit": {
+    "total_clean_dirty_edges": 10,
+    "retained_intact_single_slice": 9,
+    "retained_split_or_partial": 0,
+    "dropped_or_quarantined": 1,
+    "mean_injected_padding_removed_pct": 99.39,
+    "median_injected_padding_removed_pct": 99.36,
+    "mean_head_orig_clip_encroachment_ms": 1.44,
+    "mean_tail_orig_clip_encroachment_ms": 137.2,
+    "max_orig_clip_encroachment_ms": 187.21,
+    "mean_interior_gap_removed_ms_on_splits": 0.0,
+    "note": "Encroachment measures trimming inside the original uncorrupted LibriTTS-R clip boundaries (an upper bound on speech trimming, since original clips may contain natural edge silence). True speech intelligibility is independently measured by Whisper WER in Tier 2."
+  },
+  "signal_hygiene": {
+    "dirty_raw_rms_std_db": 4.501,
+    "kept_rms_std_db": 0.001,
+    "dirty_raw_mean_clip_rate": 0.031467,
+    "kept_mean_clip_rate": 0.0,
+    "kept_max_clip_rate": 0.0
+  },
+  "leaked_corrupted_files": [],
+  "dropped_clean_files": [
+    {
+      "filename": "clip_007.wav",
+      "category": "clean_dirty_edges",
+      "reasons": [
+        "低中频能量过高 (49% > 48%)"
+      ]
+    }
+  ]
+}

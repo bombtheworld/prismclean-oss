@@ -1,0 +1,145 @@
+{
+  "arm_name": "prismclean_core",
+  "benchmark_manifest": "/content/prismclean_work/benchmark/benchmark_manifest.json",
+  "prismclean_manifest": "/content/prismclean_work/run_core/manifest.json",
+  "speaker_filter_config": {
+    "enabled": false
+  },
+  "confusion_matrix": {
+    "tp": 10,
+    "fp": 1,
+    "tn": 19,
+    "fn": 6
+  },
+  "metrics": {
+    "overall_precision": 0.9091,
+    "overall_recall": 0.625,
+    "overall_f1": 0.7407,
+    "clean_false_positive_rate": 0.05,
+    "acoustic_defect_recall": 0.75,
+    "off_speaker_impostor_recall": 0.25
+  },
+  "by_category": {
+    "broadband_noise_breath": {
+      "total": 3,
+      "caught": 0,
+      "kept": 3,
+      "quarantine_or_drop_rate": 0.0
+    },
+    "clean": {
+      "total": 10,
+      "caught": 0,
+      "kept": 10,
+      "quarantine_or_drop_rate": 0.0
+    },
+    "clean_dirty_edges": {
+      "total": 10,
+      "caught": 1,
+      "kept": 9,
+      "quarantine_or_drop_rate": 0.1
+    },
+    "hard_clipping": {
+      "total": 3,
+      "caught": 3,
+      "kept": 0,
+      "quarantine_or_drop_rate": 1.0
+    },
+    "low_mid_rumble": {
+      "total": 3,
+      "caught": 3,
+      "kept": 0,
+      "quarantine_or_drop_rate": 1.0
+    },
+    "off_speaker_impostor": {
+      "total": 4,
+      "caught": 1,
+      "kept": 3,
+      "quarantine_or_drop_rate": 0.25
+    },
+    "wide_stereo_bleed": {
+      "total": 3,
+      "caught": 3,
+      "kept": 0,
+      "quarantine_or_drop_rate": 1.0
+    }
+  },
+  "trim_boundary_audit": {
+    "total_clean_dirty_edges": 10,
+    "retained_intact_single_slice": 9,
+    "retained_split_or_partial": 0,
+    "dropped_or_quarantined": 1,
+    "mean_injected_padding_removed_pct": 99.39,
+    "median_injected_padding_removed_pct": 99.36,
+    "mean_head_orig_clip_encroachment_ms": 1.44,
+    "mean_tail_orig_clip_encroachment_ms": 137.2,
+    "max_orig_clip_encroachment_ms": 187.21,
+    "mean_interior_gap_removed_ms_on_splits": 0.0,
+    "note": "Encroachment measures trimming inside the original uncorrupted LibriTTS-R clip boundaries (an upper bound on speech trimming, since original clips may contain natural edge silence). True speech intelligibility is independently measured by Whisper WER in Tier 2."
+  },
+  "signal_hygiene": {
+    "dirty_raw_rms_std_db": 4.501,
+    "kept_rms_std_db": 0.025,
+    "dirty_raw_mean_clip_rate": 0.031467,
+    "kept_mean_clip_rate": 0.0,
+    "kept_max_clip_rate": 0.0
+  },
+  "leaked_corrupted_files": [
+    {
+      "filename": "clip_003.wav",
+      "category": "off_speaker_impostor",
+      "kept_slice_ids": [
+        "clip_003_slice_001"
+      ],
+      "speaker_id": "2428"
+    },
+    {
+      "filename": "clip_014.wav",
+      "category": "broadband_noise_breath",
+      "kept_slice_ids": [
+        "clip_014_slice_001"
+      ],
+      "speaker_id": "6313"
+    },
+    {
+      "filename": "clip_022.wav",
+      "category": "broadband_noise_breath",
+      "kept_slice_ids": [
+        "clip_022_slice_001"
+      ],
+      "speaker_id": "6313"
+    },
+    {
+      "filename": "clip_030.wav",
+      "category": "off_speaker_impostor",
+      "kept_slice_ids": [
+        "clip_030_slice_002"
+      ],
+      "speaker_id": "2086"
+    },
+    {
+      "filename": "clip_034.wav",
+      "category": "broadband_noise_breath",
+      "kept_slice_ids": [
+        "clip_034_slice_001"
+      ],
+      "speaker_id": "6313"
+    },
+    {
+      "filename": "clip_035.wav",
+      "category": "off_speaker_impostor",
+      "kept_slice_ids": [
+        "clip_035_slice_001"
+      ],
+      "speaker_id": "2803"
+    }
+  ],
+  "dropped_clean_files": [
+    {
+      "filename": "clip_007.wav",
+      "category": "clean_dirty_edges",
+      "reasons": [
+        "低中频能量过高 (49% > 48%)"
+      ]
+    }
+  ]
+}

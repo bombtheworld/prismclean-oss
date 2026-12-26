@@ -1,0 +1,1176 @@
+{
+  "evaluated_at": "2026-12-18T04:23:32.099559+00:00",
+  "evaluators": {
+    "speaker_similarity": "speechbrain/spkrec-ecapa-voxceleb (independent ECAPA-TDNN)",
+    "asr": "openai-whisper (small.en)"
+  },
+  "statistical_scope_note": "Paired bootstrap 95% CIs quantify utterance-level sampling uncertainty conditional on a single trained checkpoint and diffusion inference draw per arm; they do NOT capture cross-seed training or diffusion sampling variance.",
+  "baseline_arm": "dirty_raw",
+  "arms": {
+    "zero_shot": {
+      "count": 16,
+      "secs_mean": 0.7577,
+      "secs_median": 0.7648,
+      "secs_std": 0.04,
+      "wer_mean": 0.029,
+      "wer_median": 0.0,
+      "cer_mean": 0.0081,
+      "mean_clip_rate": 1.5e-05,
+      "rms_std_db": 0.829,
+      "per_utterance": {
+        "6319_64726_000013_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/zero_shot/src_000_6319_64726_000013_000000.wav",
+          "secs": 0.7789,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -15.3,
+          "clip_rate": 0.0,
+          "ref_transcript": "A hundred years went by, and the kingdom was in the hands of another royal family.",
+          "hyp_transcript": "A hundred years went by, and the Kingdom was in the hands of another royal family."
+        },
+        "6345_93302_000057_000006": {
+          "wav_path": "/content/prismclean_work/infer_outputs/zero_shot/src_001_6345_93302_000057_000006.wav",
+          "secs": 0.7595,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -15.89,
+          "clip_rate": 0.0,
+          "ref_transcript": "What opinion would he form of the purity of her mind, the innocence of her soul, if an incident like this failed to shock her deeply?",
+          "hyp_transcript": "What opinion would he form of the purity of her mind, the innocence of her soul, if an incident like this failed to shock her deeply?"
+        },
+        "84_121550_000101_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/zero_shot/src_002_84_121550_000101_000000.wav",
+          "secs": 0.7906,
+          "wer": 0.037,
+          "cer": 0.02,
+          "rms_db": -14.31,
+          "clip_rate": 0.0,
+          "ref_transcript": "And now they seemed conducted by the white, Now by the red, and from the song of her The others took their step, or slow or swift.",
+          "hyp_transcript": "And now they seem conducted by the white, now by the red, and from the song of her the others took their step, or slow or swift."
+        },
+        "3752_4943_000038_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/zero_shot/src_003_3752_4943_000038_000000.wav",
+          "secs": 0.8134,
+          "wer": 0.0455,
+          "cer": 0.0632,
+          "rms_db": -15.81,
+          "clip_rate": 0.0,
+          "ref_transcript": "\"Now then, Miss Nancy,\" said one of the men, \"what's the matter with you!\" Kirkland shuddered, and his pale face grew crimson.",
+          "hyp_transcript": "Now then, Miss Nancy said one of the men. What's the matter with you? Cripplin shuddered and his pale face grew crimson."
+        },
+        "5338_284437_000017_000001": {
+          "wav_path": "/content/prismclean_work/infer_outputs/zero_shot/src_004_5338_284437_000017_000001.wav",
+          "secs": 0.8139,
+          "wer": 0.08,
+          "cer": 0.0,
+          "rms_db": -15.93,
+          "clip_rate": 7e-06,
+          "ref_transcript": "They tell a queer story of an escape from the Blueskins, so I decided to bring them to you, that you may determine their fate.\"",
+          "hyp_transcript": "They tell a queer story of an escape from the blue skins, so I decided to bring them to you that you may determine their fate."
+        },
+        "5895_34629_000034_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/zero_shot/src_005_5895_34629_000034_000000.wav",
+          "secs": 0.7766,
+          "wer": 0.0909,
+          "cer": 0.0159,
+          "rms_db": -15.33,
+          "clip_rate": 2.1e-05,
+          "ref_transcript": "This connoisseur was suddenly fascinated, and had adopted the Laughing Man.",
+          "hyp_transcript": "This connoisseur was suddenly fascinated and had adopted the laughing men."
+        },
+        "5694_64029_000005_000003": {
+          "wav_path": "/content/prismclean_work/infer_outputs/zero_shot/src_006_5694_64029_000005_000003.wav",
+          "secs": 0.766,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -15.73,
+          "clip_rate": 0.0,
+          "ref_transcript": "I was on picket at the time the advance was made by Rosecrans.",
+          "hyp_transcript": "I was on picket at the time the advance was made by Rosecrans."
+        },
+        "3752_4944_000065_000001": {
+          "wav_path": "/content/prismclean_work/infer_outputs/zero_shot/src_007_3752_4944_000065_000001.wav",
+          "secs": 0.7636,
+          "wer": 0.0769,
+          "cer": 0.0208,
+          "rms_db": -16.38,
+          "clip_rate": 0.0,
+          "ref_transcript": "\"mr Meekin, here's the gate, and your room is on the right hand.",
+          "hyp_transcript": "Mr. Meakin, here's the gate, and your room is on the right hand."
+        },
+        "5536_43358_000016_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/zero_shot/src_008_5536_43358_000016_000000.wav",
+          "secs": 0.726,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -14.98,
+          "clip_rate": 6.1e-05,
+          "ref_transcript": "The native American has been generally despised by his white conquerors for his poverty and simplicity.",
+          "hyp_transcript": "The Native American has been generally despised by his white conquerors for his poverty and simplicity."
+        },
+        "7976_110124_000013_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/zero_shot/src_009_7976_110124_000013_000000.wav",
+          "secs": 0.7725,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -15.56,
+          "clip_rate": 0.0,
+          "ref_transcript": "They gave him their promise and he started on his journey. Nevertheless, he went with an anxious heart.",
+          "hyp_transcript": "They gave him their promise and he started on his journey. Nevertheless, he went with an anxious heart."
+        },
+        "6319_64726_000015_000014": {
+          "wav_path": "/content/prismclean_work/infer_outputs/zero_shot/src_010_6319_64726_000015_000014.wav",
+          "secs": 0.7012,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -15.95,
+          "clip_rate": 0.0,
+          "ref_transcript": "Her hand lay upon her breast, and he touched his lips to it.",
+          "hyp_transcript": "Her hand lay upon her breast, and he touched his lips to it."
+        },
+        "7976_110523_000031_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/zero_shot/src_011_7976_110523_000031_000000.wav",
+          "secs": 0.724,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -14.58,
+          "clip_rate": 9e-06,
+          "ref_transcript": "Now she ran to Hansel, and, opening the door, called out, \"Hansel we are saved; the old witch is dead?\"",
+          "hyp_transcript": "Now she ran to Hansel, and opening the door called out, Hansel, we are saved! The old witch is dead!"
+        },
+        "8297_275156_000017_000007": {
+          "wav_path": "/content/prismclean_work/infer_outputs/zero_shot/src_012_8297_275156_000017_000007.wav",
+          "secs": 0.6866,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -16.18,
+          "clip_rate": 4.8e-05,
+          "ref_transcript": "In any event, her second marriage would lead to one disastrous result.",
+          "hyp_transcript": "In any event, her second marriage would lead to one disastrous result."
+        },
+        "5338_284437_000008_000001": {
+          "wav_path": "/content/prismclean_work/infer_outputs/zero_shot/src_013_5338_284437_000008_000001.wav",
+          "secs": 0.7619,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -15.36,
+          "clip_rate": 8e-06,
+          "ref_transcript": "Did you suppose a palace would be like one of our handsome residences?\" asked the woman, evidently surprised.",
+          "hyp_transcript": "Did you suppose a palace would be like one of our handsome residences? Asked the woman, evidently surprised."
+        },
+        "5338_284437_000018_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/zero_shot/src_014_5338_284437_000018_000000.wav",
+          "secs": 0.6879,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.06,
+          "clip_rate": 0.0,
+          "ref_transcript": "The Queen gazed upon our friends with evident interest.",
+          "hyp_transcript": "The Queen gazed upon our friends with evident interest."
+        },
+        "5694_64038_000024_000007": {
+          "wav_path": "/content/prismclean_work/infer_outputs/zero_shot/src_015_5694_64038_000024_000007.wav",
+          "secs": 0.8011,
+          "wer": 0.1333,
+          "cer": 0.0093,
+          "rms_db": -13.5,
+          "clip_rate": 8.2e-05,
+          "ref_transcript": "Jim tried to beg off, but all entreaty was in vain. He wanted to go by home and tell his wife and children good bye, and to get his clothes.",
+          "hyp_transcript": "Jim tried to beg off, but all in treaty was in vain. He wanted to go by home and tell his wife and children goodbye and to get his clothes."
+        }
+      }
+    },
+    "dirty_raw": {
+      "count": 16,
+      "secs_mean": 0.8126,
+      "secs_median": 0.8211,
+      "secs_std": 0.0338,
+      "wer_mean": 0.0213,
+      "wer_median": 0.0,
+      "cer_mean": 0.0028,
+      "mean_clip_rate": 1.4e-05,
+      "rms_std_db": 0.729,
+      "per_utterance": {
+        "6319_64726_000013_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/dirty_raw/src_000_6319_64726_000013_000000.wav",
+          "secs": 0.8268,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.08,
+          "clip_rate": 0.0,
+          "ref_transcript": "A hundred years went by, and the kingdom was in the hands of another royal family.",
+          "hyp_transcript": "A hundred years went by, and the Kingdom was in the hands of another royal family."
+        },
+        "6345_93302_000057_000006": {
+          "wav_path": "/content/prismclean_work/infer_outputs/dirty_raw/src_001_6345_93302_000057_000006.wav",
+          "secs": 0.8212,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.79,
+          "clip_rate": 0.0,
+          "ref_transcript": "What opinion would he form of the purity of her mind, the innocence of her soul, if an incident like this failed to shock her deeply?",
+          "hyp_transcript": "What opinion would he form of the purity of her mind, the innocence of her soul, if an incident like this failed to shock her deeply?"
+        },
+        "84_121550_000101_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/dirty_raw/src_002_84_121550_000101_000000.wav",
+          "secs": 0.8293,
+          "wer": 0.037,
+          "cer": 0.02,
+          "rms_db": -16.01,
+          "clip_rate": 0.0,
+          "ref_transcript": "And now they seemed conducted by the white, Now by the red, and from the song of her The others took their step, or slow or swift.",
+          "hyp_transcript": "And now they seem conducted by the white, now by the red, and from the song of her the others took their step, or slow or swift."
+        },
+        "3752_4943_000038_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/dirty_raw/src_003_3752_4943_000038_000000.wav",
+          "secs": 0.8611,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.47,
+          "clip_rate": 0.0,
+          "ref_transcript": "\"Now then, Miss Nancy,\" said one of the men, \"what's the matter with you!\" Kirkland shuddered, and his pale face grew crimson.",
+          "hyp_transcript": "Now then, Miss Nancy said one of the men. What's the matter with you? Kirkland shuddered and his pale face grew crimson."
+        },
+        "5338_284437_000017_000001": {
+          "wav_path": "/content/prismclean_work/infer_outputs/dirty_raw/src_004_5338_284437_000017_000001.wav",
+          "secs": 0.8662,
+          "wer": 0.08,
+          "cer": 0.0,
+          "rms_db": -16.9,
+          "clip_rate": 0.0,
+          "ref_transcript": "They tell a queer story of an escape from the Blueskins, so I decided to bring them to you, that you may determine their fate.\"",
+          "hyp_transcript": "They tell a queer story of an escape from the blue skins, so I decided to bring them to you that you may determine their fate."
+        },
+        "5895_34629_000034_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/dirty_raw/src_005_5895_34629_000034_000000.wav",
+          "secs": 0.8306,
+          "wer": 0.0909,
+          "cer": 0.0159,
+          "rms_db": -16.47,
+          "clip_rate": 0.0,
+          "ref_transcript": "This connoisseur was suddenly fascinated, and had adopted the Laughing Man.",
+          "hyp_transcript": "This connoisseur was suddenly fascinated and had adopted the laughing men."
+        },
+        "5694_64029_000005_000003": {
+          "wav_path": "/content/prismclean_work/infer_outputs/dirty_raw/src_006_5694_64029_000005_000003.wav",
+          "secs": 0.7769,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.01,
+          "clip_rate": 0.0,
+          "ref_transcript": "I was on picket at the time the advance was made by Rosecrans.",
+          "hyp_transcript": "I was on picket at the time the advance was made by Rosecrans."
+        },
+        "3752_4944_000065_000001": {
+          "wav_path": "/content/prismclean_work/infer_outputs/dirty_raw/src_007_3752_4944_000065_000001.wav",
+          "secs": 0.8045,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.85,
+          "clip_rate": 0.0,
+          "ref_transcript": "\"mr Meekin, here's the gate, and your room is on the right hand.",
+          "hyp_transcript": "Mr. Meekin, here's the gate, and your room is on the right hand."
+        },
+        "5536_43358_000016_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/dirty_raw/src_008_5536_43358_000016_000000.wav",
+          "secs": 0.8209,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -16.09,
+          "clip_rate": 7.8e-05,
+          "ref_transcript": "The native American has been generally despised by his white conquerors for his poverty and simplicity.",
+          "hyp_transcript": "The Native American has been generally despised by his white conquerors for his poverty and simplicity."
+        },
+        "7976_110124_000013_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/dirty_raw/src_009_7976_110124_000013_000000.wav",
+          "secs": 0.8308,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.03,
+          "clip_rate": 0.0,
+          "ref_transcript": "They gave him their promise and he started on his journey. Nevertheless, he went with an anxious heart.",
+          "hyp_transcript": "They gave him their promise, and he started on his journey. Nevertheless, he went with an anxious heart."
+        },
+        "6319_64726_000015_000014": {
+          "wav_path": "/content/prismclean_work/infer_outputs/dirty_raw/src_010_6319_64726_000015_000014.wav",
+          "secs": 0.7721,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.03,
+          "clip_rate": 0.0,
+          "ref_transcript": "Her hand lay upon her breast, and he touched his lips to it.",
+          "hyp_transcript": "Her hand lay upon her breast, and he touched his lips to it."
+        },
+        "7976_110523_000031_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/dirty_raw/src_011_7976_110523_000031_000000.wav",
+          "secs": 0.8015,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -16.32,
+          "clip_rate": 0.0,
+          "ref_transcript": "Now she ran to Hansel, and, opening the door, called out, \"Hansel we are saved; the old witch is dead?\"",
+          "hyp_transcript": "Now she ran to Hansel, and opening the door called out, Hansel, we are saved! The Old Witch is dead!"
+        },
+        "8297_275156_000017_000007": {
+          "wav_path": "/content/prismclean_work/infer_outputs/dirty_raw/src_012_8297_275156_000017_000007.wav",
+          "secs": 0.7533,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.53,
+          "clip_rate": 0.0,
+          "ref_transcript": "In any event, her second marriage would lead to one disastrous result.",
+          "hyp_transcript": "In any event, her second marriage would lead to one disastrous result."
+        },
+        "5338_284437_000008_000001": {
+          "wav_path": "/content/prismclean_work/infer_outputs/dirty_raw/src_013_5338_284437_000008_000001.wav",
+          "secs": 0.7896,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -16.94,
+          "clip_rate": 0.0,
+          "ref_transcript": "Did you suppose a palace would be like one of our handsome residences?\" asked the woman, evidently surprised.",
+          "hyp_transcript": "Did you suppose a palace would be like one of our handsome residences? Asked the woman, evidently surprised."
+        },
+        "5338_284437_000018_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/dirty_raw/src_014_5338_284437_000018_000000.wav",
+          "secs": 0.7602,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.7,
+          "clip_rate": 0.00014,
+          "ref_transcript": "The Queen gazed upon our friends with evident interest.",
+          "hyp_transcript": "The Queen gazed upon our friends with evident interest."
+        },
+        "5694_64038_000024_000007": {
+          "wav_path": "/content/prismclean_work/infer_outputs/dirty_raw/src_015_5694_64038_000024_000007.wav",
+          "secs": 0.856,
+          "wer": 0.1333,
+          "cer": 0.0093,
+          "rms_db": -15.05,
+          "clip_rate": 0.0,
+          "ref_transcript": "Jim tried to beg off, but all entreaty was in vain. He wanted to go by home and tell his wife and children good bye, and to get his clothes.",
+          "hyp_transcript": "Jim tried to beg off, but all in treaty was in vain. He wanted to go by home and tell his wife and children goodbye and to get his clothes."
+        }
+      }
+    },
+    "prismclean_core": {
+      "count": 16,
+      "secs_mean": 0.7917,
+      "secs_median": 0.7861,
+      "secs_std": 0.0375,
+      "wer_mean": 0.0402,
+      "wer_median": 0.0,
+      "cer_mean": 0.0061,
+      "mean_clip_rate": 2e-06,
+      "rms_std_db": 0.757,
+      "per_utterance": {
+        "6319_64726_000013_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/prismclean_core/src_000_6319_64726_000013_000000.wav",
+          "secs": 0.8386,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -16.37,
+          "clip_rate": 0.0,
+          "ref_transcript": "A hundred years went by, and the kingdom was in the hands of another royal family.",
+          "hyp_transcript": "A hundred years went by, and the Kingdom was in the hands of another royal family."
+        },
+        "6345_93302_000057_000006": {
+          "wav_path": "/content/prismclean_work/infer_outputs/prismclean_core/src_001_6345_93302_000057_000006.wav",
+          "secs": 0.7817,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.5,
+          "clip_rate": 0.0,
+          "ref_transcript": "What opinion would he form of the purity of her mind, the innocence of her soul, if an incident like this failed to shock her deeply?",
+          "hyp_transcript": "What opinion would he form of the purity of her mind, the innocence of her soul, if an incident like this failed to shock her deeply?"
+        },
+        "84_121550_000101_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/prismclean_core/src_002_84_121550_000101_000000.wav",
+          "secs": 0.8157,
+          "wer": 0.0741,
+          "cer": 0.03,
+          "rms_db": -15.67,
+          "clip_rate": 0.0,
+          "ref_transcript": "And now they seemed conducted by the white, Now by the red, and from the song of her The others took their step, or slow or swift.",
+          "hyp_transcript": "And now they seem conducted by the white, now by the red, and from the slong of her the others took their step, or slow or swift."
+        },
+        "3752_4943_000038_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/prismclean_core/src_003_3752_4943_000038_000000.wav",
+          "secs": 0.8421,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.23,
+          "clip_rate": 0.0,
+          "ref_transcript": "\"Now then, Miss Nancy,\" said one of the men, \"what's the matter with you!\" Kirkland shuddered, and his pale face grew crimson.",
+          "hyp_transcript": "Now then, Miss Nancy said one of the men. What's the matter with you? Kirkland shuddered and his pale face grew crimson."
+        },
+        "5338_284437_000017_000001": {
+          "wav_path": "/content/prismclean_work/infer_outputs/prismclean_core/src_004_5338_284437_000017_000001.wav",
+          "secs": 0.845,
+          "wer": 0.08,
+          "cer": 0.0,
+          "rms_db": -16.57,
+          "clip_rate": 0.0,
+          "ref_transcript": "They tell a queer story of an escape from the Blueskins, so I decided to bring them to you, that you may determine their fate.\"",
+          "hyp_transcript": "They tell a queer story of an escape from the blue skins, so I decided to bring them to you that you may determine their fate."
+        },
+        "5895_34629_000034_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/prismclean_core/src_005_5895_34629_000034_000000.wav",
+          "secs": 0.7788,
+          "wer": 0.0909,
+          "cer": 0.0159,
+          "rms_db": -16.37,
+          "clip_rate": 0.0,
+          "ref_transcript": "This connoisseur was suddenly fascinated, and had adopted the Laughing Man.",
+          "hyp_transcript": "This connoisseur was suddenly fascinated and had adopted the laughing men."
+        },
+        "5694_64029_000005_000003": {
+          "wav_path": "/content/prismclean_work/infer_outputs/prismclean_core/src_006_5694_64029_000005_000003.wav",
+          "secs": 0.7905,
+          "wer": 0.1538,
+          "cer": 0.0204,
+          "rms_db": -16.84,
+          "clip_rate": 0.0,
+          "ref_transcript": "I was on picket at the time the advance was made by Rosecrans.",
+          "hyp_transcript": "I was on picket at the time the advance was made by Rose Crens."
+        },
+        "3752_4944_000065_000001": {
+          "wav_path": "/content/prismclean_work/infer_outputs/prismclean_core/src_007_3752_4944_000065_000001.wav",
+          "secs": 0.7674,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.74,
+          "clip_rate": 0.0,
+          "ref_transcript": "\"mr Meekin, here's the gate, and your room is on the right hand.",
+          "hyp_transcript": "Mr. Meekin, here's the gate, and your room is on the right hand."
+        },
+        "5536_43358_000016_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/prismclean_core/src_008_5536_43358_000016_000000.wav",
+          "secs": 0.8093,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -16.21,
+          "clip_rate": 3.5e-05,
+          "ref_transcript": "The native American has been generally despised by his white conquerors for his poverty and simplicity.",
+          "hyp_transcript": "The Native American has been generally despised by his white conquerors for his poverty and simplicity."
+        },
+        "7976_110124_000013_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/prismclean_core/src_009_7976_110124_000013_000000.wav",
+          "secs": 0.8111,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.24,
+          "clip_rate": 0.0,
+          "ref_transcript": "They gave him their promise and he started on his journey. Nevertheless, he went with an anxious heart.",
+          "hyp_transcript": "They gave him their promise and he started on his journey. Nevertheless, he went with an anxious heart."
+        },
+        "6319_64726_000015_000014": {
+          "wav_path": "/content/prismclean_work/infer_outputs/prismclean_core/src_010_6319_64726_000015_000014.wav",
+          "secs": 0.7165,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.16,
+          "clip_rate": 0.0,
+          "ref_transcript": "Her hand lay upon her breast, and he touched his lips to it.",
+          "hyp_transcript": "Her hand lay upon her breast, and he touched his lips to it."
+        },
+        "7976_110523_000031_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/prismclean_core/src_011_7976_110523_000031_000000.wav",
+          "secs": 0.7702,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -16.43,
+          "clip_rate": 0.0,
+          "ref_transcript": "Now she ran to Hansel, and, opening the door, called out, \"Hansel we are saved; the old witch is dead?\"",
+          "hyp_transcript": "Now she ran to Hansel, and opening the door called out, Hansel, we are saved! The old witch is dead!"
+        },
+        "8297_275156_000017_000007": {
+          "wav_path": "/content/prismclean_work/infer_outputs/prismclean_core/src_012_8297_275156_000017_000007.wav",
+          "secs": 0.7424,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.31,
+          "clip_rate": 0.0,
+          "ref_transcript": "In any event, her second marriage would lead to one disastrous result.",
+          "hyp_transcript": "In any event, her second marriage would lead to one disastrous result."
+        },
+        "5338_284437_000008_000001": {
+          "wav_path": "/content/prismclean_work/infer_outputs/prismclean_core/src_013_5338_284437_000008_000001.wav",
+          "secs": 0.7676,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -16.53,
+          "clip_rate": 0.0,
+          "ref_transcript": "Did you suppose a palace would be like one of our handsome residences?\" asked the woman, evidently surprised.",
+          "hyp_transcript": "Did you suppose a palace would be like one of our handsome residences? Asked the woman, evidently surprised."
+        },
+        "5338_284437_000018_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/prismclean_core/src_014_5338_284437_000018_000000.wav",
+          "secs": 0.7519,
+          "wer": 0.1111,
+          "cer": 0.0217,
+          "rms_db": -17.85,
+          "clip_rate": 0.0,
+          "ref_transcript": "The Queen gazed upon our friends with evident interest.",
+          "hyp_transcript": "The Queen dazed upon our friends with evident interest."
+        },
+        "5694_64038_000024_000007": {
+          "wav_path": "/content/prismclean_work/infer_outputs/prismclean_core/src_015_5694_64038_000024_000007.wav",
+          "secs": 0.8378,
+          "wer": 0.1333,
+          "cer": 0.0093,
+          "rms_db": -14.87,
+          "clip_rate": 0.0,
+          "ref_transcript": "Jim tried to beg off, but all entreaty was in vain. He wanted to go by home and tell his wife and children good bye, and to get his clothes.",
+          "hyp_transcript": "Jim tried to beg off, but all in treaty was in vain. He wanted to go by home and tell his wife and children goodbye and to get his clothes."
+        }
+      }
+    },
+    "prismclean_resemblyzer": {
+      "count": 16,
+      "secs_mean": 0.8146,
+      "secs_median": 0.8108,
+      "secs_std": 0.0312,
+      "wer_mean": 0.0236,
+      "wer_median": 0.0,
+      "cer_mean": 0.0035,
+      "mean_clip_rate": 0.0,
+      "rms_std_db": 0.735,
+      "per_utterance": {
+        "6319_64726_000013_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/prismclean_resemblyzer/src_000_6319_64726_000013_000000.wav",
+          "secs": 0.864,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.16,
+          "clip_rate": 0.0,
+          "ref_transcript": "A hundred years went by, and the kingdom was in the hands of another royal family.",
+          "hyp_transcript": "A hundred years went by, and the Kingdom was in the hands of another royal family."
+        },
+        "6345_93302_000057_000006": {
+          "wav_path": "/content/prismclean_work/infer_outputs/prismclean_resemblyzer/src_001_6345_93302_000057_000006.wav",
+          "secs": 0.81,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -18.05,
+          "clip_rate": 0.0,
+          "ref_transcript": "What opinion would he form of the purity of her mind, the innocence of her soul, if an incident like this failed to shock her deeply?",
+          "hyp_transcript": "What opinion would he form of the purity of her mind, the innocence of her soul, if an incident like this failed to shock her deeply?"
+        },
+        "84_121550_000101_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/prismclean_resemblyzer/src_002_84_121550_000101_000000.wav",
+          "secs": 0.839,
+          "wer": 0.0741,
+          "cer": 0.03,
+          "rms_db": -16.26,
+          "clip_rate": 0.0,
+          "ref_transcript": "And now they seemed conducted by the white, Now by the red, and from the song of her The others took their step, or slow or swift.",
+          "hyp_transcript": "and now they seem conducted by the white, now by the red, and from the slong of her the others took their step, or slow or swift."
+        },
+        "3752_4943_000038_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/prismclean_resemblyzer/src_003_3752_4943_000038_000000.wav",
+          "secs": 0.8482,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.67,
+          "clip_rate": 0.0,
+          "ref_transcript": "\"Now then, Miss Nancy,\" said one of the men, \"what's the matter with you!\" Kirkland shuddered, and his pale face grew crimson.",
+          "hyp_transcript": "Now then, Miss Nancy said one of the men. What's the matter with you? Kirkland shuddered and his pale face grew crimson."
+        },
+        "5338_284437_000017_000001": {
+          "wav_path": "/content/prismclean_work/infer_outputs/prismclean_resemblyzer/src_004_5338_284437_000017_000001.wav",
+          "secs": 0.8562,
+          "wer": 0.08,
+          "cer": 0.0,
+          "rms_db": -17.33,
+          "clip_rate": 0.0,
+          "ref_transcript": "They tell a queer story of an escape from the Blueskins, so I decided to bring them to you, that you may determine their fate.\"",
+          "hyp_transcript": "They tell a queer story of an escape from the blue skins, so I decided to bring them to you that you may determine their fate."
+        },
+        "5895_34629_000034_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/prismclean_resemblyzer/src_005_5895_34629_000034_000000.wav",
+          "secs": 0.7962,
+          "wer": 0.0909,
+          "cer": 0.0159,
+          "rms_db": -17.09,
+          "clip_rate": 0.0,
+          "ref_transcript": "This connoisseur was suddenly fascinated, and had adopted the Laughing Man.",
+          "hyp_transcript": "This connoisseur was suddenly fascinated and had adopted the laughing men."
+        },
+        "5694_64029_000005_000003": {
+          "wav_path": "/content/prismclean_work/infer_outputs/prismclean_resemblyzer/src_006_5694_64029_000005_000003.wav",
+          "secs": 0.7999,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.08,
+          "clip_rate": 0.0,
+          "ref_transcript": "I was on picket at the time the advance was made by Rosecrans.",
+          "hyp_transcript": "I was on picket at the time the advance was made by Rosecrans."
+        },
+        "3752_4944_000065_000001": {
+          "wav_path": "/content/prismclean_work/infer_outputs/prismclean_resemblyzer/src_007_3752_4944_000065_000001.wav",
+          "secs": 0.8248,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -18.02,
+          "clip_rate": 0.0,
+          "ref_transcript": "\"mr Meekin, here's the gate, and your room is on the right hand.",
+          "hyp_transcript": "Mr. Meekin, here's the gate, and your room is on the right hand."
+        },
+        "5536_43358_000016_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/prismclean_resemblyzer/src_008_5536_43358_000016_000000.wav",
+          "secs": 0.8339,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -16.55,
+          "clip_rate": 0.0,
+          "ref_transcript": "The native American has been generally despised by his white conquerors for his poverty and simplicity.",
+          "hyp_transcript": "The Native American has been generally despised by his white conquerors for his poverty and simplicity."
+        },
+        "7976_110124_000013_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/prismclean_resemblyzer/src_009_7976_110124_000013_000000.wav",
+          "secs": 0.8117,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.49,
+          "clip_rate": 0.0,
+          "ref_transcript": "They gave him their promise and he started on his journey. Nevertheless, he went with an anxious heart.",
+          "hyp_transcript": "They gave him their promise and he started on his journey. Nevertheless, he went with an anxious heart."
+        },
+        "6319_64726_000015_000014": {
+          "wav_path": "/content/prismclean_work/infer_outputs/prismclean_resemblyzer/src_010_6319_64726_000015_000014.wav",
+          "secs": 0.7526,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.87,
+          "clip_rate": 0.0,
+          "ref_transcript": "Her hand lay upon her breast, and he touched his lips to it.",
+          "hyp_transcript": "Her hand lay upon her breast, and he touched his lips to it."
+        },
+        "7976_110523_000031_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/prismclean_resemblyzer/src_011_7976_110523_000031_000000.wav",
+          "secs": 0.8063,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -16.5,
+          "clip_rate": 0.0,
+          "ref_transcript": "Now she ran to Hansel, and, opening the door, called out, \"Hansel we are saved; the old witch is dead?\"",
+          "hyp_transcript": "Now she ran to Hansel, and opening the door called out, Hansel, we are saved. The Old Witch is dead."
+        },
+        "8297_275156_000017_000007": {
+          "wav_path": "/content/prismclean_work/infer_outputs/prismclean_resemblyzer/src_012_8297_275156_000017_000007.wav",
+          "secs": 0.7609,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.81,
+          "clip_rate": 0.0,
+          "ref_transcript": "In any event, her second marriage would lead to one disastrous result.",
+          "hyp_transcript": "In any event, her second marriage would lead to one disastrous result."
+        },
+        "5338_284437_000008_000001": {
+          "wav_path": "/content/prismclean_work/infer_outputs/prismclean_resemblyzer/src_013_5338_284437_000008_000001.wav",
+          "secs": 0.7895,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.2,
+          "clip_rate": 0.0,
+          "ref_transcript": "Did you suppose a palace would be like one of our handsome residences?\" asked the woman, evidently surprised.",
+          "hyp_transcript": "Did you suppose a palace would be like one of our handsome residences? Asked the woman, evidently surprised."
+        },
+        "5338_284437_000018_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/prismclean_resemblyzer/src_014_5338_284437_000018_000000.wav",
+          "secs": 0.7962,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -18.16,
+          "clip_rate": 0.0,
+          "ref_transcript": "The Queen gazed upon our friends with evident interest.",
+          "hyp_transcript": "The Queen gazed upon our friends with evident interest."
+        },
+        "5694_64038_000024_000007": {
+          "wav_path": "/content/prismclean_work/infer_outputs/prismclean_resemblyzer/src_015_5694_64038_000024_000007.wav",
+          "secs": 0.8439,
+          "wer": 0.1333,
+          "cer": 0.0093,
+          "rms_db": -15.36,
+          "clip_rate": 0.0,
+          "ref_transcript": "Jim tried to beg off, but all entreaty was in vain. He wanted to go by home and tell his wife and children good bye, and to get his clothes.",
+          "hyp_transcript": "Jim tried to beg off, but all in treaty was in vain. He wanted to go by home and tell his wife and children goodbye and to get his clothes."
+        }
+      }
+    },
+    "oracle_perfect_gate": {
+      "count": 16,
+      "secs_mean": 0.8225,
+      "secs_median": 0.8253,
+      "secs_std": 0.0322,
+      "wer_mean": 0.0261,
+      "wer_median": 0.0,
+      "cer_mean": 0.0041,
+      "mean_clip_rate": 2e-06,
+      "rms_std_db": 0.684,
+      "per_utterance": {
+        "6319_64726_000013_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/oracle_perfect_gate/src_000_6319_64726_000013_000000.wav",
+          "secs": 0.8615,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -16.93,
+          "clip_rate": 0.0,
+          "ref_transcript": "A hundred years went by, and the kingdom was in the hands of another royal family.",
+          "hyp_transcript": "A hundred years went by, and the Kingdom was in the hands of another royal family."
+        },
+        "6345_93302_000057_000006": {
+          "wav_path": "/content/prismclean_work/infer_outputs/oracle_perfect_gate/src_001_6345_93302_000057_000006.wav",
+          "secs": 0.8242,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.67,
+          "clip_rate": 0.0,
+          "ref_transcript": "What opinion would he form of the purity of her mind, the innocence of her soul, if an incident like this failed to shock her deeply?",
+          "hyp_transcript": "What opinion would he form of the purity of her mind, the innocence of her soul, if an incident like this failed to shock her deeply?"
+        },
+        "84_121550_000101_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/oracle_perfect_gate/src_002_84_121550_000101_000000.wav",
+          "secs": 0.8264,
+          "wer": 0.037,
+          "cer": 0.02,
+          "rms_db": -16.28,
+          "clip_rate": 0.0,
+          "ref_transcript": "And now they seemed conducted by the white, Now by the red, and from the song of her The others took their step, or slow or swift.",
+          "hyp_transcript": "And now they seem conducted by the white, now by the red, and from the song of her the others took their step, or slow or swift."
+        },
+        "3752_4943_000038_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/oracle_perfect_gate/src_003_3752_4943_000038_000000.wav",
+          "secs": 0.8648,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.8,
+          "clip_rate": 0.0,
+          "ref_transcript": "\"Now then, Miss Nancy,\" said one of the men, \"what's the matter with you!\" Kirkland shuddered, and his pale face grew crimson.",
+          "hyp_transcript": "Now then, Miss Nancy, said one of the men, What's the matter with you? Kirkland shuddered and his pale face grew crimson."
+        },
+        "5338_284437_000017_000001": {
+          "wav_path": "/content/prismclean_work/infer_outputs/oracle_perfect_gate/src_004_5338_284437_000017_000001.wav",
+          "secs": 0.8587,
+          "wer": 0.08,
+          "cer": 0.0,
+          "rms_db": -17.16,
+          "clip_rate": 0.0,
+          "ref_transcript": "They tell a queer story of an escape from the Blueskins, so I decided to bring them to you, that you may determine their fate.\"",
+          "hyp_transcript": "They tell a queer story of an escape from the blue skins, so I decided to bring them to you that you may determine their fate."
+        },
+        "5895_34629_000034_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/oracle_perfect_gate/src_005_5895_34629_000034_000000.wav",
+          "secs": 0.8303,
+          "wer": 0.0909,
+          "cer": 0.0159,
+          "rms_db": -16.88,
+          "clip_rate": 0.0,
+          "ref_transcript": "This connoisseur was suddenly fascinated, and had adopted the Laughing Man.",
+          "hyp_transcript": "This connoisseur was suddenly fascinated and had adopted the laughing men."
+        },
+        "5694_64029_000005_000003": {
+          "wav_path": "/content/prismclean_work/infer_outputs/oracle_perfect_gate/src_006_5694_64029_000005_000003.wav",
+          "secs": 0.816,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.35,
+          "clip_rate": 0.0,
+          "ref_transcript": "I was on picket at the time the advance was made by Rosecrans.",
+          "hyp_transcript": "I was on picket at the time the advance was made by Rosecrans."
+        },
+        "3752_4944_000065_000001": {
+          "wav_path": "/content/prismclean_work/infer_outputs/oracle_perfect_gate/src_007_3752_4944_000065_000001.wav",
+          "secs": 0.7854,
+          "wer": 0.0769,
+          "cer": 0.0208,
+          "rms_db": -18.36,
+          "clip_rate": 0.0,
+          "ref_transcript": "\"mr Meekin, here's the gate, and your room is on the right hand.",
+          "hyp_transcript": "Mr. Meakin, here's the gate, and your room is on the right hand."
+        },
+        "5536_43358_000016_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/oracle_perfect_gate/src_008_5536_43358_000016_000000.wav",
+          "secs": 0.8283,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -16.91,
+          "clip_rate": 0.0,
+          "ref_transcript": "The native American has been generally despised by his white conquerors for his poverty and simplicity.",
+          "hyp_transcript": "The Native American has been generally despised by his white conquerors for his poverty and simplicity."
+        },
+        "7976_110124_000013_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/oracle_perfect_gate/src_009_7976_110124_000013_000000.wav",
+          "secs": 0.8411,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.15,
+          "clip_rate": 0.0,
+          "ref_transcript": "They gave him their promise and he started on his journey. Nevertheless, he went with an anxious heart.",
+          "hyp_transcript": "They gave him their promise and he started on his journey. Nevertheless, he went with an anxious heart."
+        },
+        "6319_64726_000015_000014": {
+          "wav_path": "/content/prismclean_work/infer_outputs/oracle_perfect_gate/src_010_6319_64726_000015_000014.wav",
+          "secs": 0.7907,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.19,
+          "clip_rate": 0.0,
+          "ref_transcript": "Her hand lay upon her breast, and he touched his lips to it.",
+          "hyp_transcript": "Her hand lay upon her breast, and he touched his lips to it."
+        },
+        "7976_110523_000031_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/oracle_perfect_gate/src_011_7976_110523_000031_000000.wav",
+          "secs": 0.8116,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -16.49,
+          "clip_rate": 3.5e-05,
+          "ref_transcript": "Now she ran to Hansel, and, opening the door, called out, \"Hansel we are saved; the old witch is dead?\"",
+          "hyp_transcript": "Now she ran to Hansel, and opening the door called out, Hansel, we are saved! The Old Witch is dead!"
+        },
+        "8297_275156_000017_000007": {
+          "wav_path": "/content/prismclean_work/infer_outputs/oracle_perfect_gate/src_012_8297_275156_000017_000007.wav",
+          "secs": 0.7729,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.73,
+          "clip_rate": 0.0,
+          "ref_transcript": "In any event, her second marriage would lead to one disastrous result.",
+          "hyp_transcript": "In any event, her second marriage would lead to one disastrous result."
+        },
+        "5338_284437_000008_000001": {
+          "wav_path": "/content/prismclean_work/infer_outputs/oracle_perfect_gate/src_013_5338_284437_000008_000001.wav",
+          "secs": 0.8109,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -16.71,
+          "clip_rate": 0.0,
+          "ref_transcript": "Did you suppose a palace would be like one of our handsome residences?\" asked the woman, evidently surprised.",
+          "hyp_transcript": "Did you suppose a palace would be like one of our handsome residences? Asked the woman, evidently surprised."
+        },
+        "5338_284437_000018_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/oracle_perfect_gate/src_014_5338_284437_000018_000000.wav",
+          "secs": 0.7626,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -18.01,
+          "clip_rate": 0.0,
+          "ref_transcript": "The Queen gazed upon our friends with evident interest.",
+          "hyp_transcript": "The Queen gazed upon our friends with evident interest."
+        },
+        "5694_64038_000024_000007": {
+          "wav_path": "/content/prismclean_work/infer_outputs/oracle_perfect_gate/src_015_5694_64038_000024_000007.wav",
+          "secs": 0.8749,
+          "wer": 0.1333,
+          "cer": 0.0093,
+          "rms_db": -15.52,
+          "clip_rate": 0.0,
+          "ref_transcript": "Jim tried to beg off, but all entreaty was in vain. He wanted to go by home and tell his wife and children good bye, and to get his clothes.",
+          "hyp_transcript": "Jim tried to beg off, but all in treaty was in vain. He wanted to go by home and tell his wife and children goodbye and to get his clothes."
+        }
+      }
+    },
+    "oracle_full_clean": {
+      "count": 16,
+      "secs_mean": 0.8276,
+      "secs_median": 0.8262,
+      "secs_std": 0.026,
+      "wer_mean": 0.0299,
+      "wer_median": 0.0,
+      "cer_mean": 0.0043,
+      "mean_clip_rate": 2e-06,
+      "rms_std_db": 0.738,
+      "per_utterance": {
+        "6319_64726_000013_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/oracle_full_clean/src_000_6319_64726_000013_000000.wav",
+          "secs": 0.8559,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.38,
+          "clip_rate": 0.0,
+          "ref_transcript": "A hundred years went by, and the kingdom was in the hands of another royal family.",
+          "hyp_transcript": "A hundred years went by, and the Kingdom was in the hands of another royal family."
+        },
+        "6345_93302_000057_000006": {
+          "wav_path": "/content/prismclean_work/infer_outputs/oracle_full_clean/src_001_6345_93302_000057_000006.wav",
+          "secs": 0.8266,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -18.23,
+          "clip_rate": 0.0,
+          "ref_transcript": "What opinion would he form of the purity of her mind, the innocence of her soul, if an incident like this failed to shock her deeply?",
+          "hyp_transcript": "What opinion would he form of the purity of her mind, the innocence of her soul, if an incident like this failed to shock her deeply?"
+        },
+        "84_121550_000101_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/oracle_full_clean/src_002_84_121550_000101_000000.wav",
+          "secs": 0.8422,
+          "wer": 0.0741,
+          "cer": 0.03,
+          "rms_db": -16.92,
+          "clip_rate": 0.0,
+          "ref_transcript": "And now they seemed conducted by the white, Now by the red, and from the song of her The others took their step, or slow or swift.",
+          "hyp_transcript": "and now they seem conducted by the white, now by the red, and from the slong of her the others took their step, or slow or swift."
+        },
+        "3752_4943_000038_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/oracle_full_clean/src_003_3752_4943_000038_000000.wav",
+          "secs": 0.875,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -18.44,
+          "clip_rate": 0.0,
+          "ref_transcript": "\"Now then, Miss Nancy,\" said one of the men, \"what's the matter with you!\" Kirkland shuddered, and his pale face grew crimson.",
+          "hyp_transcript": "Now then, Miss Nancy said one of the men. What's the matter with you? Kirkland shuddered and his pale face grew crimson."
+        },
+        "5338_284437_000017_000001": {
+          "wav_path": "/content/prismclean_work/infer_outputs/oracle_full_clean/src_004_5338_284437_000017_000001.wav",
+          "secs": 0.8634,
+          "wer": 0.08,
+          "cer": 0.0,
+          "rms_db": -18.07,
+          "clip_rate": 0.0,
+          "ref_transcript": "They tell a queer story of an escape from the Blueskins, so I decided to bring them to you, that you may determine their fate.\"",
+          "hyp_transcript": "They tell a queer story of an escape from the blue skins, so I decided to bring them to you that you may determine their fate."
+        },
+        "5895_34629_000034_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/oracle_full_clean/src_005_5895_34629_000034_000000.wav",
+          "secs": 0.807,
+          "wer": 0.0909,
+          "cer": 0.0159,
+          "rms_db": -17.54,
+          "clip_rate": 0.0,
+          "ref_transcript": "This connoisseur was suddenly fascinated, and had adopted the Laughing Man.",
+          "hyp_transcript": "This connoisseur was suddenly fascinated and had adopted the laughing men."
+        },
+        "5694_64029_000005_000003": {
+          "wav_path": "/content/prismclean_work/infer_outputs/oracle_full_clean/src_006_5694_64029_000005_000003.wav",
+          "secs": 0.8114,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.82,
+          "clip_rate": 0.0,
+          "ref_transcript": "I was on picket at the time the advance was made by Rosecrans.",
+          "hyp_transcript": "I was on picket at the time the advance was made by Rosecrans."
+        },
+        "3752_4944_000065_000001": {
+          "wav_path": "/content/prismclean_work/infer_outputs/oracle_full_clean/src_007_3752_4944_000065_000001.wav",
+          "secs": 0.8259,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -18.74,
+          "clip_rate": 0.0,
+          "ref_transcript": "\"mr Meekin, here's the gate, and your room is on the right hand.",
+          "hyp_transcript": "Mr. Meekin, here's the gate, and your room is on the right hand."
+        },
+        "5536_43358_000016_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/oracle_full_clean/src_008_5536_43358_000016_000000.wav",
+          "secs": 0.8326,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.25,
+          "clip_rate": 2.6e-05,
+          "ref_transcript": "The native American has been generally despised by his white conquerors for his poverty and simplicity.",
+          "hyp_transcript": "The Native American has been generally despised by his white conquerors for his poverty and simplicity."
+        },
+        "7976_110124_000013_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/oracle_full_clean/src_009_7976_110124_000013_000000.wav",
+          "secs": 0.8481,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.76,
+          "clip_rate": 0.0,
+          "ref_transcript": "They gave him their promise and he started on his journey. Nevertheless, he went with an anxious heart.",
+          "hyp_transcript": "They gave him their promise and he started on his journey. Nevertheless, he went with an anxious heart."
+        },
+        "6319_64726_000015_000014": {
+          "wav_path": "/content/prismclean_work/infer_outputs/oracle_full_clean/src_010_6319_64726_000015_000014.wav",
+          "secs": 0.812,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.45,
+          "clip_rate": 0.0,
+          "ref_transcript": "Her hand lay upon her breast, and he touched his lips to it.",
+          "hyp_transcript": "Her hand lay upon her breast, and he touched his lips to it."
+        },
+        "7976_110523_000031_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/oracle_full_clean/src_011_7976_110523_000031_000000.wav",
+          "secs": 0.8084,
+          "wer": 0.1,
+          "cer": 0.0132,
+          "rms_db": -17.35,
+          "clip_rate": 0.0,
+          "ref_transcript": "Now she ran to Hansel, and, opening the door, called out, \"Hansel we are saved; the old witch is dead?\"",
+          "hyp_transcript": "Now she ran to Hansel, and opening the door called out, Hansel we're saved! The Old Witch is dead!"
+        },
+        "8297_275156_000017_000007": {
+          "wav_path": "/content/prismclean_work/infer_outputs/oracle_full_clean/src_012_8297_275156_000017_000007.wav",
+          "secs": 0.7854,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -18.27,
+          "clip_rate": 0.0,
+          "ref_transcript": "In any event, her second marriage would lead to one disastrous result.",
+          "hyp_transcript": "In any event, her second marriage would lead to one disastrous result."
+        },
+        "5338_284437_000008_000001": {
+          "wav_path": "/content/prismclean_work/infer_outputs/oracle_full_clean/src_013_5338_284437_000008_000001.wav",
+          "secs": 0.8116,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -17.71,
+          "clip_rate": 0.0,
+          "ref_transcript": "Did you suppose a palace would be like one of our handsome residences?\" asked the woman, evidently surprised.",
+          "hyp_transcript": "Did you suppose a palace would be like one of our handsome residences? Asked the woman, evidently surprised."
+        },
+        "5338_284437_000018_000000": {
+          "wav_path": "/content/prismclean_work/infer_outputs/oracle_full_clean/src_014_5338_284437_000018_000000.wav",
+          "secs": 0.7842,
+          "wer": 0.0,
+          "cer": 0.0,
+          "rms_db": -19.2,
+          "clip_rate": 0.0,
+          "ref_transcript": "The Queen gazed upon our friends with evident interest.",
+          "hyp_transcript": "The Queen gazed upon our friends with evident interest."
+        },
+        "5694_64038_000024_000007": {
+          "wav_path": "/content/prismclean_work/infer_outputs/oracle_full_clean/src_015_5694_64038_000024_000007.wav",
+          "secs": 0.8522,
+          "wer": 0.1333,
+          "cer": 0.0093,
+          "rms_db": -15.97,
+          "clip_rate": 0.0,
+          "ref_transcript": "Jim tried to beg off, but all entreaty was in vain. He wanted to go by home and tell his wife and children good bye, and to get his clothes.",
+          "hyp_transcript": "Jim tried to beg off, but all in treaty was in vain. He wanted to go by home and tell his wife and children goodbye and to get his clothes."
+        }
+      }
+    }
+  },
+  "paired_bootstrap_vs_baseline": {
+    "zero_shot": {
+      "secs_delta_vs_dirty": {
+        "mean_delta": -0.0548,
+        "ci95_low": -0.0645,
+        "ci95_high": -0.0447
+      },
+      "wer_delta_vs_dirty": {
+        "mean_delta": 0.0076,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0201
+      }
+    },
+    "prismclean_core": {
+      "secs_delta_vs_dirty": {
+        "mean_delta": -0.0209,
+        "ci95_low": -0.0298,
+        "ci95_high": -0.0115
+      },
+      "wer_delta_vs_dirty": {
+        "mean_delta": 0.0189,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0431
+      }
+    },
+    "prismclean_resemblyzer": {
+      "secs_delta_vs_dirty": {
+        "mean_delta": 0.002,
+        "ci95_low": -0.0076,
+        "ci95_high": 0.0123
+      },
+      "wer_delta_vs_dirty": {
+        "mean_delta": 0.0023,
+        "ci95_low": 0.0,
+        "ci95_high": 0.007
+      }
+    },
+    "oracle_perfect_gate": {
+      "secs_delta_vs_dirty": {
+        "mean_delta": 0.01,
+        "ci95_low": 0.003,
+        "ci95_high": 0.0177
+      },
+      "wer_delta_vs_dirty": {
+        "mean_delta": 0.0048,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0144
+      }
+    },
+    "oracle_full_clean": {
+      "secs_delta_vs_dirty": {
+        "mean_delta": 0.0151,
+        "ci95_low": 0.0069,
+        "ci95_high": 0.0226
+      },
+      "wer_delta_vs_dirty": {
+        "mean_delta": 0.0086,
+        "ci95_low": 0.0,
+        "ci95_high": 0.0234
+      }
+    }
+  },
+  "demo_samples": {
+    "selection": {
+      "selection_policy": "non_cherry_picked: median_SECS_delta + first_2_sorted_eval_ids",
+      "median_secs_delta": 0.0024,
+      "median_delta_id": "5338_284437_000008_000001",
+      "fixed_ids": [
+        "3752_4943_000038_000000",
+        "3752_4944_000065_000001"
+      ]
+    },
+    "primary_clean_arm": "prismclean_resemblyzer",
+    "ordered_demo_ids": [
+      "5338_284437_000008_000001"
+    ],
+    "files": {
+      "zero_shot": {
+        "path": "/content/drive/MyDrive/PrismClean_Phase3/results/tier2_results/demo_samples_10s/demo_zero_shot_10s.wav",
+        "sample_rate": 22050,
+        "duration_sec": 5.68,
+        "included_files": [
+          "src_013_5338_284437_000008_000001.wav"
+        ]
+      },
+      "dirty_raw": {
+        "path": "/content/drive/MyDrive/PrismClean_Phase3/results/tier2_results/demo_samples_10s/demo_dirty_raw_10s.wav",
+        "sample_rate": 22050,
+        "duration_sec": 5.68,
+        "included_files": [
+          "src_013_5338_284437_000008_000001.wav"
+        ]
+      },
+      "prismclean_core": {
+        "path": "/content/drive/MyDrive/PrismClean_Phase3/results/tier2_results/demo_samples_10s/demo_prismclean_core_10s.wav",
+        "sample_rate": 22050,
+        "duration_sec": 5.68,
+        "included_files": [
+          "src_013_5338_284437_000008_000001.wav"
+        ]
+      },
+      "prismclean_resemblyzer": {
+        "path": "/content/drive/MyDrive/PrismClean_Phase3/results/tier2_results/demo_samples_10s/demo_prismclean_resemblyzer_10s.wav",
+        "sample_rate": 22050,
+        "duration_sec": 5.68,
+        "included_files": [
+          "src_013_5338_284437_000008_000001.wav"
+        ]
+      },
+      "oracle_perfect_gate": {
+        "path": "/content/drive/MyDrive/PrismClean_Phase3/results/tier2_results/demo_samples_10s/demo_oracle_perfect_gate_10s.wav",
+        "sample_rate": 22050,
+        "duration_sec": 5.68,
+        "included_files": [
+          "src_013_5338_284437_000008_000001.wav"
+        ]
+      },
+      "oracle_full_clean": {
+        "path": "/content/drive/MyDrive/PrismClean_Phase3/results/tier2_results/demo_samples_10s/demo_oracle_full_clean_10s.wav",
+        "sample_rate": 22050,
+        "duration_sec": 5.68,
+        "included_files": [
+          "src_013_5338_284437_000008_000001.wav"
+        ]
+      }
+    }
+  }
+}
